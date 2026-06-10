@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Components — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link active" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">On this page</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="#badges">Badges</a></li>
+        <li><a class="h-sidebar-link" href="#chips">Chips</a></li>
+        <li><a class="h-sidebar-link" href="#alerts">Alerts</a></li>
+        <li><a class="h-sidebar-link" href="#progress">Progress</a></li>
+        <li><a class="h-sidebar-link" href="#spinner">Spinners</a></li>
+        <li><a class="h-sidebar-link" href="#modal">Modal</a></li>
+        <li><a class="h-sidebar-link" href="#tabs">Tabs</a></li>
+        <li><a class="h-sidebar-link" href="#accordion">Accordion</a></li>
+        <li><a class="h-sidebar-link" href="#tooltip">Tooltip</a></li>
+        <li><a class="h-sidebar-link" href="#toast">Toast</a></li>
+        <li><a class="h-sidebar-link" href="#table">Table</a></li>
+        <li><a class="h-sidebar-link" href="#avatar">Avatar</a></li>
+        <li><a class="h-sidebar-link" href="#dropdown">Dropdown</a></li>
+        <li><a class="h-sidebar-link" href="#pagination">Pagination</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item active">All Components</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">All Components</h1>
+      <p class="h-lead">Tất cả các component của HFramework: Badge, Chip, Alert, Progress, Spinner, Modal, Tabs, Accordion, Tooltip, Toast, Table, Avatar, Dropdown, Pagination.</p>
+    </div>
+
+    <!-- Badges -->
+    <div class="docs-section" id="badges">
+      <h2 class="docs-section-title">Badges</h2>
+      <div class="docs-preview">
+        <span class="h-badge h-badge-primary">Primary</span>
+        <span class="h-badge h-badge-secondary">Secondary</span>
+        <span class="h-badge h-badge-success">Success</span>
+        <span class="h-badge h-badge-warning">Warning</span>
+        <span class="h-badge h-badge-danger">Danger</span>
+        <span class="h-badge h-badge-info">Info</span>
+        <span class="h-badge h-badge-dark">Dark</span>
+        <span class="h-badge h-badge-primary h-badge-dot">With dot</span>
+        <span class="h-badge h-badge-success h-badge-lg">Large</span>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;span class="h-badge h-badge-primary"&gt;Primary&lt;/span&gt;
+&lt;span class="h-badge h-badge-success"&gt;Success&lt;/span&gt;
+&lt;span class="h-badge h-badge-warning"&gt;Warning&lt;/span&gt;
+&lt;span class="h-badge h-badge-danger"&gt;Danger&lt;/span&gt;
+&lt;span class="h-badge h-badge-info"&gt;Info&lt;/span&gt;
+&lt;span class="h-badge h-badge-primary h-badge-dot"&gt;With dot&lt;/span&gt;
+&lt;span class="h-badge h-badge-success h-badge-lg"&gt;Large&lt;/span&gt;</code></pre></div>
+    </div>
+
+    <!-- Chips -->
+    <div class="docs-section" id="chips">
+      <h2 class="docs-section-title">Chips (Android Material)</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;align-items:flex-start;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="h-chip" data-h-chip-toggle>JavaScript</span>
+          <span class="h-chip h-chip-selected" data-h-chip-toggle>CSS</span>
+          <span class="h-chip" data-h-chip-toggle>TypeScript</span>
+          <span class="h-chip" data-h-chip-toggle>React</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="h-chip">
+            Removable
+            <button class="h-chip-close">✕</button>
+          </span>
+          <span class="h-chip">
+            Tag
+            <button class="h-chip-close">✕</button>
+          </span>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Toggleable chip --&gt;
+&lt;span class="h-chip" data-h-chip-toggle&gt;CSS&lt;/span&gt;
+
+&lt;!-- Pre-selected --&gt;
+&lt;span class="h-chip h-chip-selected" data-h-chip-toggle&gt;Selected&lt;/span&gt;
+
+&lt;!-- Removable chip --&gt;
+&lt;span class="h-chip"&gt;
+  Tag name
+  &lt;button class="h-chip-close"&gt;✕&lt;/button&gt;
+&lt;/span&gt;</code></pre></div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="docs-section" id="alerts">
+      <h2 class="docs-section-title">Alerts</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:10px;width:100%;">
+        <div class="h-alert h-alert-primary">
+          <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div><strong>Info:</strong> Thông báo thông tin quan trọng cần chú ý.</div>
+          <button class="h-alert-close">✕</button>
+        </div>
+        <div class="h-alert h-alert-success">
+          <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Success:</strong> Thao tác đã hoàn thành thành công!</div>
+          <button class="h-alert-close">✕</button>
+        </div>
+        <div class="h-alert h-alert-warning">
+          <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div><strong>Warning:</strong> Cảnh báo — vui lòng kiểm tra lại trước khi tiếp tục.</div>
+        </div>
+        <div class="h-alert h-alert-danger">
+          <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <div><strong>Error:</strong> Đã có lỗi xảy ra. Vui lòng thử lại.</div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-alert h-alert-primary"&gt;
+  &lt;svg class="h-alert-icon"&gt;...&lt;/svg&gt;
+  &lt;div&gt;Alert content...&lt;/div&gt;
+  &lt;button class="h-alert-close"&gt;✕&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Variants: h-alert-primary, success, warning, danger, info --&gt;</code></pre></div>
+    </div>
+
+    <!-- Progress -->
+    <div class="docs-section" id="progress">
+      <h2 class="docs-section-title">Progress Bars</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:14px;width:100%;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;"><span>Default</span><span>75%</span></div>
+          <div class="h-progress"><div class="h-progress-bar" style="width:75%;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;">Success</div>
+          <div class="h-progress h-progress-success"><div class="h-progress-bar" style="width:60%;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;">Warning</div>
+          <div class="h-progress h-progress-warning"><div class="h-progress-bar" style="width:40%;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;">Danger</div>
+          <div class="h-progress h-progress-danger"><div class="h-progress-bar" style="width:25%;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;">Striped animated</div>
+          <div class="h-progress"><div class="h-progress-bar striped" style="width:55%;"></div></div>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);margin-bottom:4px;">Small (4px)</div>
+          <div class="h-progress h-progress-sm"><div class="h-progress-bar" style="width:80%;"></div></div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-progress"&gt;
+  &lt;div class="h-progress-bar" style="width:75%;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Variants --&gt;
+&lt;div class="h-progress h-progress-success"&gt;...&lt;/div&gt;
+&lt;div class="h-progress h-progress-warning"&gt;...&lt;/div&gt;
+&lt;div class="h-progress h-progress-danger"&gt;...&lt;/div&gt;
+
+&lt;!-- Striped --&gt;
+&lt;div class="h-progress-bar striped" style="width:55%;"&gt;&lt;/div&gt;
+
+&lt;!-- Sizes: h-progress-sm, h-progress-lg --&gt;
+
+&lt;!-- JS API --&gt;
+&lt;script&gt;
+H.progress.set('#my-bar', 75);
+H.progress.animate('#my-bar', 0, 100, 1500);
+&lt;/script&gt;</code></pre></div>
+    </div>
+
+    <!-- Spinners -->
+    <div class="docs-section" id="spinner">
+      <h2 class="docs-section-title">Spinners &amp; Loaders</h2>
+      <div class="docs-preview" style="gap:20px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="h-spinner h-spinner-sm"></div>
+          <span class="h-text-xs h-text-muted">sm</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="h-spinner"></div>
+          <span class="h-text-xs h-text-muted">md</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="h-spinner h-spinner-lg"></div>
+          <span class="h-text-xs h-text-muted">lg</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="h-spinner h-spinner-xl"></div>
+          <span class="h-text-xs h-text-muted">xl</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="h-spinner-dots"><span></span><span></span><span></span></div>
+          <span class="h-text-xs h-text-muted">dots</span>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Circle spinner --&gt;
+&lt;div class="h-spinner"&gt;&lt;/div&gt;
+&lt;div class="h-spinner h-spinner-sm"&gt;&lt;/div&gt;
+&lt;div class="h-spinner h-spinner-lg"&gt;&lt;/div&gt;
+&lt;div class="h-spinner h-spinner-xl"&gt;&lt;/div&gt;
+
+&lt;!-- Dots --&gt;
+&lt;div class="h-spinner-dots"&gt;
+  &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="docs-section" id="modal">
+      <h2 class="docs-section-title">Modal</h2>
+      <div class="docs-preview" style="gap:10px;">
+        <button class="h-btn h-btn-primary" data-h-modal="demo-modal">Open Modal</button>
+        <button class="h-btn h-btn-outline" data-h-modal="demo-modal-sm">Small Modal</button>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Trigger --&gt;
+&lt;button class="h-btn h-btn-primary" data-h-modal="my-modal"&gt;Open&lt;/button&gt;
+
+&lt;!-- Modal --&gt;
+&lt;div id="my-modal" class="h-modal-overlay" aria-hidden="true"&gt;
+  &lt;div class="h-modal"&gt;
+    &lt;div class="h-modal-header"&gt;
+      &lt;h5 class="h-modal-title"&gt;Modal Title&lt;/h5&gt;
+      &lt;button class="h-modal-close" data-h-modal-close&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="h-modal-body"&gt;Content...&lt;/div&gt;
+    &lt;div class="h-modal-footer"&gt;
+      &lt;button class="h-btn h-btn-ghost" data-h-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button class="h-btn h-btn-primary"&gt;Confirm&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- JS API --&gt;
+&lt;script&gt;
+H.modal.open('my-modal');
+H.modal.close('my-modal');
+&lt;/script&gt;</code></pre></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="docs-section" id="tabs">
+      <h2 class="docs-section-title">Tabs</h2>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:16px;width:100%;">
+        <div data-h-tabs="demo-tabs1">
+          <div class="h-tabs">
+            <button class="h-tab-btn active" data-h-tab="overview">Overview</button>
+            <button class="h-tab-btn" data-h-tab="install">Install</button>
+            <button class="h-tab-btn" data-h-tab="usage">Usage</button>
+          </div>
+        </div>
+        <div data-h-tab-panel="demo-tabs1" data-h-tab-content="overview" class="h-tab-content active" style="padding:12px;background:var(--h-bg-secondary);border-radius:var(--h-radius-md);width:100%;">
+          <p class="h-mb-0 h-text-sm">Overview content — HFramework là framework CSS/JS thuần.</p>
+        </div>
+        <div data-h-tab-panel="demo-tabs1" data-h-tab-content="install" class="h-tab-content" style="padding:12px;background:var(--h-bg-secondary);border-radius:var(--h-radius-md);width:100%;">
+          <p class="h-mb-0 h-text-sm">Install: <code>&lt;link rel="stylesheet" href="h.css"&gt;</code></p>
+        </div>
+        <div data-h-tab-panel="demo-tabs1" data-h-tab-content="usage" class="h-tab-content" style="padding:12px;background:var(--h-bg-secondary);border-radius:var(--h-radius-md);width:100%;">
+          <p class="h-mb-0 h-text-sm">Usage: Add classes như <code>h-btn h-btn-primary</code>.</p>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Tab buttons (with group ID) --&gt;
+&lt;div data-h-tabs="my-tabs"&gt;
+  &lt;div class="h-tabs"&gt;
+    &lt;button class="h-tab-btn active" data-h-tab="tab1"&gt;Tab 1&lt;/button&gt;
+    &lt;button class="h-tab-btn" data-h-tab="tab2"&gt;Tab 2&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Tab panels --&gt;
+&lt;div data-h-tab-panel="my-tabs" data-h-tab-content="tab1" class="h-tab-content active"&gt;
+  Content 1
+&lt;/div&gt;
+&lt;div data-h-tab-panel="my-tabs" data-h-tab-content="tab2" class="h-tab-content"&gt;
+  Content 2
+&lt;/div&gt;
+
+&lt;!-- Underline variant --&gt;
+&lt;div class="h-tabs h-tabs-underline"&gt;...&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <!-- Accordion -->
+    <div class="docs-section" id="accordion">
+      <h2 class="docs-section-title">Accordion</h2>
+      <div class="docs-preview" style="width:100%;">
+        <div class="h-accordion" data-h-single style="width:100%;">
+          <div class="h-accordion-item">
+            <button class="h-accordion-btn active">
+              HFramework là gì?
+              <svg class="h-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-accordion-body open">
+              <div class="h-accordion-content">HFramework là CSS &amp; JS framework thuần, không dependency, lấy cảm hứng từ Android, Tailwind, Bootstrap và Vercel.</div>
+            </div>
+          </div>
+          <div class="h-accordion-item">
+            <button class="h-accordion-btn">
+              Cần cài đặt gì không?
+              <svg class="h-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-accordion-body">
+              <div class="h-accordion-content">Không! Chỉ cần thêm 2 dòng HTML: <code>&lt;link rel="stylesheet" href="h.css"&gt;</code> và <code>&lt;script src="h.js"&gt;&lt;/script&gt;</code>.</div>
+            </div>
+          </div>
+          <div class="h-accordion-item">
+            <button class="h-accordion-btn">
+              Có hỗ trợ dark mode không?
+              <svg class="h-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="h-accordion-body">
+              <div class="h-accordion-content">Có! Dark mode được tích hợp sẵn. Dùng <code>H.theme.toggle()</code> hoặc thêm <code>data-h-theme-toggle</code> vào nút bấm.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-accordion" data-h-single&gt;
+  &lt;div class="h-accordion-item"&gt;
+    &lt;button class="h-accordion-btn"&gt;
+      Question 1
+      &lt;svg class="h-accordion-icon"&gt;...&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="h-accordion-body"&gt;
+      &lt;div class="h-accordion-content"&gt;Answer 1&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- data-h-single: close others when opening --&gt;</code></pre></div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="docs-section" id="tooltip">
+      <h2 class="docs-section-title">Tooltip</h2>
+      <div class="docs-preview" style="gap:20px;">
+        <div class="h-tooltip-wrapper">
+          <button class="h-btn h-btn-primary">Hover me</button>
+          <div class="h-tooltip">This is a tooltip!</div>
+        </div>
+        <div class="h-tooltip-wrapper">
+          <span class="h-badge h-badge-primary" style="cursor:default;">Info</span>
+          <div class="h-tooltip">Extra information here</div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-tooltip-wrapper"&gt;
+  &lt;button class="h-btn h-btn-primary"&gt;Hover me&lt;/button&gt;
+  &lt;div class="h-tooltip"&gt;Tooltip text&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="docs-section" id="toast">
+      <h2 class="docs-section-title">Toast Notifications</h2>
+      <div class="docs-preview" style="gap:10px;flex-wrap:wrap;">
+        <button class="h-btn h-btn-success h-btn-sm" onclick="H.toast.success('Saved successfully! 🎉')">Success Toast</button>
+        <button class="h-btn h-btn-danger h-btn-sm" onclick="H.toast.error('Something went wrong!')">Error Toast</button>
+        <button class="h-btn h-btn-sm" style="background:#F59E0B;color:#fff;border-color:#D97706;" onclick="H.toast.warning('Please be careful!')">Warning Toast</button>
+        <button class="h-btn h-btn-sm" style="background:#3B82F6;color:#fff;border-color:#2563EB;" onclick="H.toast.info('New update available!')">Info Toast</button>
+        <button class="h-btn h-btn-ghost h-btn-sm" onclick="H.toast.show('Custom toast 🌸', {duration:5000})">Custom (5s)</button>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>H.toast.success('Saved! 🎉');
+H.toast.error('Error occurred!');
+H.toast.warning('Be careful!');
+H.toast.info('New info available!');
+
+// Custom options
+H.toast.show('Custom message', {
+  type: 'success',     // 'success' | 'error' | 'warning' | 'info'
+  duration: 5000       // ms (0 = persistent)
+});</code></pre></div>
+    </div>
+
+    <!-- Table -->
+    <div class="docs-section" id="table">
+      <h2 class="docs-section-title">Table</h2>
+      <div class="docs-preview" style="width:100%;padding:0;">
+        <div class="h-table-wrapper" style="width:100%;">
+          <table class="h-table h-table-hover">
+            <thead>
+              <tr><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="h-avatar h-avatar-sm">HM</div>Hoa Mai</div></td>
+                <td>Designer</td>
+                <td><span class="h-badge h-badge-success h-badge-dot">Active</span></td>
+                <td><button class="h-btn h-btn-ghost h-btn-sm">Edit</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="h-avatar h-avatar-sm" style="background:linear-gradient(135deg,#89B4FA,#CBA6F7);">NT</div>Nam Trung</div></td>
+                <td>Developer</td>
+                <td><span class="h-badge h-badge-primary h-badge-dot">Beta</span></td>
+                <td><button class="h-btn h-btn-ghost h-btn-sm">Edit</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:8px;"><div class="h-avatar h-avatar-sm" style="background:linear-gradient(135deg,#A6E3A1,#40a02b);">TL</div>Thu Lan</div></td>
+                <td>Manager</td>
+                <td><span class="h-badge h-badge-warning h-badge-dot">Pending</span></td>
+                <td><button class="h-btn h-btn-ghost h-btn-sm">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-table-wrapper"&gt;
+  &lt;table class="h-table h-table-hover"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;Active&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- Variants: h-table-hover, h-table-striped --&gt;</code></pre></div>
+    </div>
+
+    <!-- Avatar -->
+    <div class="docs-section" id="avatar">
+      <h2 class="docs-section-title">Avatars</h2>
+      <div class="docs-preview" style="gap:12px;align-items:center;">
+        <div class="h-avatar h-avatar-sm">AB</div>
+        <div class="h-avatar">CD</div>
+        <div class="h-avatar h-avatar-lg">EF</div>
+        <div class="h-avatar h-avatar-xl">GH</div>
+        <div style="width:1px;height:40px;background:var(--h-border);"></div>
+        <div class="h-avatar-group">
+          <div class="h-avatar h-avatar-sm">A1</div>
+          <div class="h-avatar h-avatar-sm" style="background:linear-gradient(135deg,#89B4FA,#CBA6F7);">B2</div>
+          <div class="h-avatar h-avatar-sm" style="background:linear-gradient(135deg,#A6E3A1,#40a02b);">C3</div>
+          <div class="h-avatar h-avatar-sm" style="background:var(--h-gray-200);color:var(--h-gray-600);">+5</div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-avatar"&gt;AB&lt;/div&gt;
+&lt;div class="h-avatar h-avatar-sm"&gt;AB&lt;/div&gt;
+&lt;div class="h-avatar h-avatar-lg"&gt;AB&lt;/div&gt;
+&lt;div class="h-avatar h-avatar-xl"&gt;AB&lt;/div&gt;
+
+&lt;!-- With image --&gt;
+&lt;div class="h-avatar"&gt;&lt;img src="photo.jpg" alt="User" /&gt;&lt;/div&gt;
+
+&lt;!-- Group --&gt;
+&lt;div class="h-avatar-group"&gt;
+  &lt;div class="h-avatar h-avatar-sm"&gt;A&lt;/div&gt;
+  &lt;div class="h-avatar h-avatar-sm"&gt;B&lt;/div&gt;
+  &lt;div class="h-avatar h-avatar-sm"&gt;+3&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <!-- Dropdown -->
+    <div class="docs-section" id="dropdown">
+      <h2 class="docs-section-title">Dropdown</h2>
+      <div class="docs-preview" style="min-height:200px;align-items:flex-start;gap:12px;">
+        <div class="h-dropdown">
+          <button class="h-btn h-btn-primary" data-h-dropdown="dd1">
+            Actions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="dd1" class="h-dropdown-menu">
+            <a class="h-dropdown-item" href="#">✎ Edit</a>
+            <a class="h-dropdown-item" href="#">⊕ Duplicate</a>
+            <a class="h-dropdown-item" href="#">⊙ Share</a>
+            <div class="h-dropdown-divider"></div>
+            <a class="h-dropdown-item danger" href="#">✕ Delete</a>
+          </div>
+        </div>
+        <div class="h-dropdown">
+          <button class="h-btn h-btn-outline" data-h-dropdown="dd2">Profile ▾</button>
+          <div id="dd2" class="h-dropdown-menu">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--h-border);">
+              <div style="font-weight:600;font-size:.875rem;">Nguyen Van A</div>
+              <div style="font-size:.75rem;color:var(--h-text-muted);">admin@example.com</div>
+            </div>
+            <a class="h-dropdown-item" href="#">👤 Profile</a>
+            <a class="h-dropdown-item" href="#">⚙ Settings</a>
+            <div class="h-dropdown-divider"></div>
+            <a class="h-dropdown-item danger" href="#">⏻ Sign out</a>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-dropdown"&gt;
+  &lt;button class="h-btn h-btn-primary" data-h-dropdown="my-dd"&gt;Menu ▾&lt;/button&gt;
+  &lt;div id="my-dd" class="h-dropdown-menu"&gt;
+    &lt;a class="h-dropdown-item" href="#"&gt;Item 1&lt;/a&gt;
+    &lt;a class="h-dropdown-item" href="#"&gt;Item 2&lt;/a&gt;
+    &lt;div class="h-dropdown-divider"&gt;&lt;/div&gt;
+    &lt;a class="h-dropdown-item danger" href="#"&gt;Delete&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="docs-section" id="pagination">
+      <h2 class="docs-section-title">Pagination</h2>
+      <div class="docs-preview">
+        <ul class="h-pagination">
+          <li class="h-page-item disabled"><a class="h-page-link">‹</a></li>
+          <li class="h-page-item active"><a class="h-page-link">1</a></li>
+          <li class="h-page-item"><a class="h-page-link" href="#">2</a></li>
+          <li class="h-page-item"><a class="h-page-link" href="#">3</a></li>
+          <li class="h-page-item"><a class="h-page-link" href="#">4</a></li>
+          <li class="h-page-item"><a class="h-page-link" href="#">5</a></li>
+          <li class="h-page-item"><a class="h-page-link" href="#">›</a></li>
+        </ul>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;ul class="h-pagination"&gt;
+  &lt;li class="h-page-item disabled"&gt;&lt;a class="h-page-link"&gt;‹&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="h-page-item active"&gt;&lt;a class="h-page-link"&gt;1&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="h-page-item"&gt;&lt;a class="h-page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="h-page-item"&gt;&lt;a class="h-page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="h-page-item"&gt;&lt;a class="h-page-link" href="#"&gt;›&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="forms.html" class="h-btn h-btn-ghost h-btn-rounded">← Forms</a>
+      <a href="utilities.html" class="h-btn h-btn-outline h-btn-rounded">Utilities →</a>
+    </div>
+  </main>
+</div>
+
+<!-- Demo Modal -->
+<div id="demo-modal" class="h-modal-overlay" aria-hidden="true">
+  <div class="h-modal">
+    <div class="h-modal-header">
+      <h5 class="h-modal-title">HFramework Modal</h5>
+      <button class="h-modal-close" data-h-modal-close>✕</button>
+    </div>
+    <div class="h-modal-body">
+      <p>Đây là modal dialog của HFramework. Nhấn Escape hoặc click bên ngoài để đóng.</p>
+      <div class="h-alert h-alert-primary" style="margin-top:12px;">
+        <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>Modal hỗ trợ focus trap và backdrop blur.</div>
+      </div>
+    </div>
+    <div class="h-modal-footer">
+      <button class="h-btn h-btn-ghost" data-h-modal-close>Cancel</button>
+      <button class="h-btn h-btn-primary" data-h-modal-close onclick="H.toast.success('Confirmed!')">Confirm</button>
+    </div>
+  </div>
+</div>
+<div id="demo-modal-sm" class="h-modal-overlay" aria-hidden="true">
+  <div class="h-modal h-modal-sm">
+    <div class="h-modal-header">
+      <h5 class="h-modal-title">Confirm Delete</h5>
+      <button class="h-modal-close" data-h-modal-close>✕</button>
+    </div>
+    <div class="h-modal-body">Are you sure you want to delete this item?</div>
+    <div class="h-modal-footer">
+      <button class="h-btn h-btn-ghost" data-h-modal-close>Cancel</button>
+      <button class="h-btn h-btn-danger" data-h-modal-close onclick="H.toast.error('Deleted!')">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>

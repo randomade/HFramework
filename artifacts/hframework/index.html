@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HFramework — CSS & JS Framework</title>
+  <meta name="description" content="HFramework là CSS/JS framework hiện đại lấy cảm hứng từ Android, Tailwind, Bootstrap và Vercel Future Style." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./h.css" />
+  <style>
+    .hero-bg {
+      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(236,72,153,0.13) 0, transparent 100%);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--h-radius-xl);
+      background: linear-gradient(135deg, var(--h-pink-100), var(--h-pink-200));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    [data-theme="dark"] .feature-icon { background: rgba(236,72,153,0.12); }
+    .hero-code-window {
+      background: #0F0F0F;
+      border: 1px solid #222;
+      border-radius: var(--h-radius-xl);
+      overflow: hidden;
+      box-shadow: 0 32px 64px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.03);
+    }
+    .code-window-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 16px; background: #141414; border-bottom: 1px solid #222;
+    }
+    .code-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .code-dot-r { background: #FF5F56; }
+    .code-dot-y { background: #FFBD2E; }
+    .code-dot-g { background: #27C93F; }
+    .code-file { margin-left: 8px; font-size: 12px; color: #666; font-family: 'Fira Code', monospace; }
+    .code-body {
+      padding: 24px 28px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px; line-height: 1.85; color: #CDD6F4;
+    }
+    .tc { color: #89DCEB; } .ta { color: #CBA6F7; } .ts { color: #A6E3A1; }
+    .tm { color: #585B70; } .tp { color: #F38BA8; } .tg { color: #89B4FA; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    .component-card {
+      border: 1px solid var(--h-border); border-radius: var(--h-radius-xl);
+      overflow: hidden; transition: all var(--h-transition); cursor: pointer;
+      text-decoration: none; display: block; background: var(--h-bg-elevated);
+    }
+    .component-card:hover {
+      border-color: var(--h-primary); transform: translateY(-3px);
+      box-shadow: var(--h-shadow-md), 0 0 0 1px rgba(236,72,153,0.1);
+    }
+    .card-preview {
+      height: 140px; background: var(--h-bg-secondary);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--h-border); position: relative; overflow: hidden;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .float { animation: float 4s ease-in-out infinite; }
+    .float2 { animation: float 4s ease-in-out infinite 1.2s; }
+    @media (max-width: 768px) { .hero-split { flex-direction: column !important; } }
+  </style>
+</head>
+<body>
+
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="index.html">
+    <span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework
+  </a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="docs/getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="docs/colors.html">Colors</a></li>
+    <li><a class="h-nav-link" href="docs/components.html">Components</a></li>
+    <li><a class="h-nav-link" href="docs/utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle title="Toggle theme">
+      <span data-h-theme-icon>🌙</span>
+    </button>
+    <a href="docs/getting-started.html" class="h-btn h-btn-primary h-btn-sm h-btn-rounded">Get Started →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg" style="padding:80px 0 60px;">
+  <div class="h-container">
+    <div class="h-flex hero-split h-items-center" style="gap:60px;">
+      <div style="flex:1;min-width:0;">
+        <div class="h-hero-badge float">✦ v1.0 — Now Available</div>
+        <h1 style="font-size:clamp(2.8rem,5.5vw,5rem);font-weight:900;line-height:1.05;letter-spacing:-0.04em;margin-bottom:24px;">
+          Build stunning UIs<br/>with
+          <span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-800));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"> HFramework</span>
+        </h1>
+        <p class="h-lead" style="max-width:500px;margin-bottom:36px;">
+          Framework CSS &amp; JS thuần — lấy cảm hứng từ <strong>Android Material</strong>,
+          <strong>Tailwind</strong>, <strong>Bootstrap</strong> và <strong>Vercel</strong>.
+          Không dependency. Chỉ 2 file.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;">
+          <a href="docs/getting-started.html" class="h-btn h-btn-primary h-btn-lg h-btn-rounded">
+            Get Started
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="docs/components.html" class="h-btn h-btn-outline h-btn-lg h-btn-rounded">Components</a>
+          <a href="docs/getting-started.html" class="h-btn h-btn-dark h-btn-lg h-btn-rounded">Docs</a>
+        </div>
+        <div style="display:flex;gap:40px;flex-wrap:wrap;">
+          <div><div class="stat-num">40+</div><div class="h-text-sm h-text-muted">Components</div></div>
+          <div><div class="stat-num">200+</div><div class="h-text-sm h-text-muted">Utilities</div></div>
+          <div><div class="stat-num">0</div><div class="h-text-sm h-text-muted">Dependencies</div></div>
+          <div><div class="stat-num">~18<span style="font-size:1rem;">KB</span></div><div class="h-text-sm h-text-muted">Gzipped</div></div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:280px;max-width:500px;" class="float2">
+        <div class="hero-code-window">
+          <div class="code-window-bar">
+            <span class="code-dot code-dot-r"></span>
+            <span class="code-dot code-dot-y"></span>
+            <span class="code-dot code-dot-g"></span>
+            <span class="code-file">index.html</span>
+          </div>
+          <div class="code-body">
+<span class="tm">&lt;!-- 1. Import HFramework --&gt;</span>
+<span class="tg">&lt;link</span> <span class="ta">rel</span>=<span class="ts">"stylesheet"</span> <span class="ta">href</span>=<span class="ts">"h.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;script</span> <span class="ta">src</span>=<span class="ts">"h.js"</span><span class="tg">&gt;&lt;/script&gt;</span>
+
+<span class="tm">&lt;!-- 2. Use components --&gt;</span>
+<span class="tg">&lt;button</span> <span class="ta">class</span>=<span class="ts">"h-btn h-btn-primary"</span><span class="tg">&gt;</span>
+  Click me 🌸
+<span class="tg">&lt;/button&gt;</span>
+
+<span class="tg">&lt;div</span> <span class="ta">class</span>=<span class="ts">"h-card h-card-hover"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;div</span> <span class="ta">class</span>=<span class="ts">"h-card-body"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;h5</span> <span class="ta">class</span>=<span class="ts">"h-card-title"</span><span class="tg">&gt;</span>Hello<span class="tg">&lt;/h5&gt;</span>
+    <span class="tg">&lt;p</span> <span class="ta">class</span>=<span class="ts">"h-card-text"</span><span class="tg">&gt;</span>HFramework!<span class="tg">&lt;/p&gt;</span>
+  <span class="tg">&lt;/div&gt;</span>
+<span class="tg">&lt;/div&gt;</span>
+
+<span class="tm">// 3. JS API</span>
+<span class="tp">H.toast.success</span>(<span class="ts">'Xin chào! 🌸'</span>);
+<span class="tp">H.theme.toggle</span>();
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Install banner -->
+<div style="background:var(--h-bg-secondary);border-top:1px solid var(--h-border);border-bottom:1px solid var(--h-border);padding:18px 0;">
+  <div class="h-container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="h-badge h-badge-primary">Install</span>
+        <code style="font-family:'Fira Code',monospace;font-size:12.5px;">&lt;link rel="stylesheet" href="h.css"&gt; &lt;script src="h.js"&gt;&lt;/script&gt;</code>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="h.css" download class="h-btn h-btn-outline h-btn-sm h-btn-rounded">↓ h.css</a>
+        <a href="h.js" download class="h-btn h-btn-outline h-btn-sm h-btn-rounded">↓ h.js</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<section class="h-section">
+  <div class="h-container">
+    <div class="h-text-center" style="margin-bottom:52px;">
+      <span class="h-badge h-badge-primary" style="margin-bottom:14px;">Why HFramework</span>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-0.03em;">Tại sao chọn HFramework?</h2>
+      <p class="h-lead" style="max-width:520px;margin:12px auto 0;">Đơn giản, nhẹ, đẹp — triển khai không cần build step hay npm.</p>
+    </div>
+    <div class="h-grid h-grid-3 h-gap-6">
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">⚡</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Zero Dependency</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">Chỉ 2 file: <code>h.css</code> và <code>h.js</code>. Copy và dùng ngay, không cần npm install.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">🤖</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Android Material</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">Elevation shadows, ripple effects, FAB button, chip components — phong cách Android Material Design.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">🌙</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Dark Mode</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">Dark mode Vercel-style built-in. <code>H.theme.toggle()</code> — tự lưu preference vào localStorage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">📐</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Grid System</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">12-column responsive grid + CSS Grid utilities. Breakpoints: sm, md, lg. Giống Bootstrap, nhẹ hơn.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">🧩</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">40+ Components</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">Button, Card, Modal, Toast, Tabs, Accordion, FAB, Chips, Table, Progress, Tooltip và nhiều hơn.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-card h-card-hover h-p-6">
+        <div style="display:flex;gap:16px;">
+          <div class="feature-icon">🎯</div>
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Utility-first</h4>
+            <p class="h-text-sm h-text-muted h-mb-0">200+ utility classes như Tailwind — spacing, flexbox, typography, colors, responsive hiển thị.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Component showcase -->
+<section class="h-section" style="background:var(--h-bg-secondary);">
+  <div class="h-container">
+    <div class="h-text-center" style="margin-bottom:44px;">
+      <span class="h-badge h-badge-primary" style="margin-bottom:14px;">Components</span>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;letter-spacing:-0.03em;">Mọi thứ bạn cần</h2>
+    </div>
+    <div class="h-grid h-grid-4 h-gap-4">
+      <a href="docs/buttons.html" class="component-card">
+        <div class="card-preview">
+          <div style="display:flex;gap:8px;">
+            <button class="h-btn h-btn-primary h-btn-sm">Primary</button>
+            <button class="h-btn h-btn-outline h-btn-sm">Outline</button>
+          </div>
+        </div>
+        <div style="padding:14px;">
+          <div style="font-size:.875rem;font-weight:700;margin-bottom:3px;">Buttons</div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);">6 variants + FAB + Button Group</div>
+        </div>
+      </a>
+      <a href="docs/cards.html" class="component-card">
+        <div class="card-preview">
+          <div style="width:150px;" class="h-card h-p-3 h-shadow-sm">
+            <div class="h-skeleton h-skeleton-title" style="width:80%;"></div>
+            <div class="h-skeleton h-skeleton-text"></div>
+            <div class="h-skeleton h-skeleton-text" style="width:65%;"></div>
+          </div>
+        </div>
+        <div style="padding:14px;">
+          <div style="font-size:.875rem;font-weight:700;margin-bottom:3px;">Cards</div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);">Flat, elevated, glass, pink</div>
+        </div>
+      </a>
+      <a href="docs/forms.html" class="component-card">
+        <div class="card-preview" style="flex-direction:column;gap:10px;padding:20px;">
+          <input class="h-input h-input-sm" placeholder="Email..." style="width:160px;" readonly />
+          <label class="h-switch" style="pointer-events:none;">
+            <input type="checkbox" checked />
+            <div class="h-switch-track"><span class="h-switch-thumb"></span></div>
+            <span class="h-switch-label">Toggle</span>
+          </label>
+        </div>
+        <div style="padding:14px;">
+          <div style="font-size:.875rem;font-weight:700;margin-bottom:3px;">Forms</div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);">Input, switch, checkbox, select</div>
+        </div>
+      </a>
+      <a href="docs/components.html" class="component-card">
+        <div class="card-preview" style="flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:5px;">
+            <span class="h-badge h-badge-primary">Pink</span>
+            <span class="h-badge h-badge-success">Active</span>
+            <span class="h-badge h-badge-warning">Beta</span>
+          </div>
+          <div class="h-progress" style="width:150px;"><div class="h-progress-bar" style="width:65%;"></div></div>
+          <div class="h-spinner-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div style="padding:14px;">
+          <div style="font-size:.875rem;font-weight:700;margin-bottom:3px;">Components</div>
+          <div style="font-size:.75rem;color:var(--h-text-muted);">Badge, progress, spinner, modal…</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Live demo -->
+<section class="h-section">
+  <div class="h-container">
+    <div class="h-text-center" style="margin-bottom:44px;">
+      <h2 style="font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;letter-spacing:-0.03em;">Thử ngay</h2>
+      <p class="h-lead" style="margin-top:8px;">Tương tác trực tiếp với các component bên dưới.</p>
+    </div>
+    <div class="h-grid h-grid-2 h-gap-6">
+      <div class="h-card">
+        <div class="h-card-header"><span style="font-weight:700;font-size:.875rem;">Buttons</span><span class="h-badge h-badge-primary">Click me</span></div>
+        <div class="h-card-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="h-btn h-btn-primary" onclick="H.toast.success('Primary!')">Primary</button>
+            <button class="h-btn h-btn-secondary" onclick="H.toast.info('Secondary!')">Secondary</button>
+            <button class="h-btn h-btn-outline" onclick="H.toast.info('Outline!')">Outline</button>
+            <button class="h-btn h-btn-ghost" onclick="H.toast.info('Ghost!')">Ghost</button>
+            <button class="h-btn h-btn-dark" onclick="H.toast.info('Dark!')">Dark</button>
+            <button class="h-btn h-btn-danger" onclick="H.toast.error('Danger!')">Danger</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="h-btn h-btn-primary h-btn-xs">XS</button>
+            <button class="h-btn h-btn-primary h-btn-sm">SM</button>
+            <button class="h-btn h-btn-primary">MD</button>
+            <button class="h-btn h-btn-primary h-btn-lg">LG</button>
+            <button class="h-btn h-btn-primary h-btn-rounded">Rounded</button>
+          </div>
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-card-header"><span style="font-weight:700;font-size:.875rem;">Toast Notifications</span><span class="h-badge h-badge-success">JS API</span></div>
+        <div class="h-card-body">
+          <p class="h-text-sm h-text-muted" style="margin-bottom:14px;">Gọi <code>H.toast.*()</code> từ JavaScript:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="h-btn h-btn-success h-btn-sm" onclick="H.toast.success('Thành công! 🎉')">✓ Success</button>
+            <button class="h-btn h-btn-danger h-btn-sm" onclick="H.toast.error('Đã có lỗi!')">✕ Error</button>
+            <button class="h-btn h-btn-sm" style="background:#F59E0B;color:#fff;border-color:#D97706;" onclick="H.toast.warning('Cẩn thận!')">⚠ Warning</button>
+            <button class="h-btn h-btn-sm" style="background:#3B82F6;color:#fff;border-color:#2563EB;" onclick="H.toast.info('Thông tin!')">ℹ Info</button>
+          </div>
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-card-header"><span style="font-weight:700;font-size:.875rem;">Dark Mode</span><span class="h-badge h-badge-secondary">localStorage</span></div>
+        <div class="h-card-body">
+          <p class="h-text-sm h-text-muted" style="margin-bottom:14px;">Theme được lưu tự động. Gọi <code>H.theme.toggle()</code>.</p>
+          <button class="h-btn h-btn-dark" data-h-theme-toggle><span data-h-theme-icon>🌙</span> Toggle Dark Mode</button>
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-card-header"><span style="font-weight:700;font-size:.875rem;">Chips &amp; Badges</span><span class="h-badge h-badge-primary">Android</span></div>
+        <div class="h-card-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="h-chip" data-h-chip-toggle>Design</span>
+            <span class="h-chip" data-h-chip-toggle>React</span>
+            <span class="h-chip h-chip-selected" data-h-chip-toggle>CSS</span>
+            <span class="h-chip" data-h-chip-toggle>JS</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="h-badge h-badge-primary h-badge-dot">Primary</span>
+            <span class="h-badge h-badge-success h-badge-dot">Active</span>
+            <span class="h-badge h-badge-warning h-badge-dot">Beta</span>
+            <span class="h-badge h-badge-danger h-badge-dot">Error</span>
+            <span class="h-badge h-badge-info h-badge-dot">Info</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 0;background:linear-gradient(135deg,var(--h-pink-600),var(--h-pink-800));position:relative;overflow:hidden;">
+  <div class="h-container h-text-center" style="position:relative;">
+    <h2 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:#fff;letter-spacing:-0.04em;margin-bottom:14px;">Bắt đầu ngay hôm nay</h2>
+    <p style="color:rgba(255,255,255,.8);font-size:1.1rem;margin-bottom:36px;max-width:460px;margin-left:auto;margin-right:auto;">Chỉ 2 dòng HTML — không cần build tool, không cần cấu hình gì cả.</p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="docs/getting-started.html" class="h-btn h-btn-lg h-btn-rounded" style="background:#fff;color:var(--h-pink-700);border-color:#fff;">Xem Documentation →</a>
+      <a href="docs/components.html" class="h-btn h-btn-lg h-btn-rounded h-btn-outline" style="border-color:rgba(255,255,255,.5);color:#fff;">Browse Components</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:var(--h-bg-secondary);border-top:1px solid var(--h-border);padding:36px 0;">
+  <div class="h-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="font-size:1.1rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px;">
+          <span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework
+        </div>
+        <p class="h-text-sm h-text-muted">CSS &amp; JS Framework — Android · Tailwind · Bootstrap · Vercel</p>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="docs/getting-started.html" class="h-text-sm h-text-muted">Getting Started</a>
+        <a href="docs/colors.html" class="h-text-sm h-text-muted">Colors</a>
+        <a href="docs/buttons.html" class="h-text-sm h-text-muted">Buttons</a>
+        <a href="docs/components.html" class="h-text-sm h-text-muted">Components</a>
+        <a href="docs/utilities.html" class="h-text-sm h-text-muted">Utilities</a>
+      </div>
+    </div>
+    <div class="h-divider" style="margin:20px 0 14px;"></div>
+    <p class="h-text-xs h-text-muted h-text-center">© 2026 HFramework — Pure CSS &amp; JS. Made with 🌸</p>
+  </div>
+</footer>
+
+<script src="./h.js"></script>
+</body>
+</html>

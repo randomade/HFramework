@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typography — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="typography.html">Colors</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link active" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item active">Typography</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Typography</h1>
+      <p class="h-lead">HFramework sử dụng font Inter cho text thông thường và Fira Code cho code. Hệ thống heading từ h1–h6, các utility class và lead text.</p>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Headings</h2>
+      <p class="docs-section-desc">Tag h1–h6 có sẵn styling. Hoặc dùng class <code>.h-h1</code>–<code>.h-h6</code> trên bất kỳ element nào.</p>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:8px;">
+        <h1 style="margin:0">h1 — Heading One (5xl, 900)</h1>
+        <h2 style="margin:0">h2 — Heading Two (4xl, 700)</h2>
+        <h3 style="margin:0">h3 — Heading Three (3xl, 700)</h3>
+        <h4 style="margin:0">h4 — Heading Four (2xl, 700)</h4>
+        <h5 style="margin:0">h5 — Heading Five (xl, 700)</h5>
+        <h6 style="margin:0">h6 — Heading Six (lg, 700)</h6>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;h1&gt;Heading One&lt;/h1&gt;
+&lt;h2&gt;Heading Two&lt;/h2&gt;
+&lt;h3&gt;Heading Three&lt;/h3&gt;
+&lt;h4&gt;Heading Four&lt;/h4&gt;
+&lt;h5&gt;Heading Five&lt;/h5&gt;
+&lt;h6&gt;Heading Six&lt;/h6&gt;
+
+&lt;!-- Or via class --&gt;
+&lt;p class="h-h2"&gt;Same as h2&lt;/p&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Font Sizes</h2>
+      <p class="docs-section-desc">Utility classes cho font size: <code>h-text-xs</code> đến <code>h-text-4xl</code>.</p>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:6px;">
+        <p class="h-text-xs h-mb-0">h-text-xs — 0.75rem (12px)</p>
+        <p class="h-text-sm h-mb-0">h-text-sm — 0.875rem (14px)</p>
+        <p class="h-text-base h-mb-0">h-text-base — 1rem (16px)</p>
+        <p class="h-text-lg h-mb-0">h-text-lg — 1.125rem (18px)</p>
+        <p class="h-text-xl h-mb-0">h-text-xl — 1.25rem (20px)</p>
+        <p class="h-text-2xl h-mb-0">h-text-2xl — 1.5rem (24px)</p>
+        <p class="h-text-3xl h-mb-0">h-text-3xl — 1.875rem (30px)</p>
+        <p class="h-text-4xl h-mb-0">h-text-4xl — 2.25rem (36px)</p>
+      </div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Helpers</h2>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:10px;">
+        <p class="h-lead h-mb-0">h-lead — Đoạn văn bản dẫn nhập, cỡ chữ lớn hơn, màu muted</p>
+        <p class="h-small h-mb-0">h-small — Chữ nhỏ, màu muted (0.875rem)</p>
+        <p class="h-muted h-mb-0">h-muted — Màu muted (gray-500)</p>
+        <p class="h-bold h-mb-0">h-bold — Font weight 700</p>
+        <p class="h-semibold h-mb-0">h-semibold — Font weight 600</p>
+        <p class="h-italic h-mb-0">h-italic — Italic</p>
+        <p class="h-underline h-mb-0">h-underline — Underline</p>
+        <p class="h-uppercase h-mb-0">h-uppercase — Uppercase + letter-spacing</p>
+        <p class="h-truncate h-mb-0" style="max-width:250px;">h-truncate — Dòng văn bản dài sẽ bị cắt ngắn với dấu ba chấm khi quá chiều rộng</p>
+        <p class="h-text-pink h-mb-0">h-text-pink — Pink primary color</p>
+        <p class="h-text-muted h-mb-0">h-text-muted — Muted color</p>
+        <p class="h-text-center h-mb-0" style="width:100%;">h-text-center — Căn giữa</p>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;p class="h-lead"&gt;Lead paragraph text&lt;/p&gt;
+&lt;small class="h-small"&gt;Small text&lt;/small&gt;
+&lt;span class="h-muted"&gt;Muted&lt;/span&gt;
+&lt;span class="h-bold"&gt;Bold&lt;/span&gt;
+&lt;span class="h-italic"&gt;Italic&lt;/span&gt;
+&lt;span class="h-uppercase"&gt;uppercase&lt;/span&gt;
+&lt;p class="h-truncate"&gt;Long text...&lt;/p&gt;
+&lt;p class="h-text-pink"&gt;Pink&lt;/p&gt;
+&lt;p class="h-text-center"&gt;Centered&lt;/p&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Code &amp; Blockquote</h2>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:16px;width:100%;">
+        <p>Inline <code>code</code> element có nền hồng nhạt.</p>
+        <blockquote>
+          "HFramework giúp bạn xây dựng giao diện đẹp nhanh chóng mà không cần build tool hay npm."
+        </blockquote>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Inline code --&gt;
+&lt;p&gt;Use the &lt;code&gt;h-btn&lt;/code&gt; class.&lt;/p&gt;
+
+&lt;!-- Blockquote --&gt;
+&lt;blockquote&gt;Inspiring quote here...&lt;/blockquote&gt;
+
+&lt;!-- Code block --&gt;
+&lt;pre&gt;&lt;code&gt;const x = 1;&lt;/code&gt;&lt;/pre&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="colors.html" class="h-btn h-btn-ghost h-btn-rounded">← Colors</a>
+      <a href="grid.html" class="h-btn h-btn-outline h-btn-rounded">Grid →</a>
+    </div>
+  </main>
+</div>
+<script src="../h.js"></script>
+</body>
+</html>

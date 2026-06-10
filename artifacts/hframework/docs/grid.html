@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+  <style>
+    .demo-col { background:var(--h-pink-100);border:1px solid var(--h-pink-300);border-radius:var(--h-radius-md);padding:12px;text-align:center;font-size:.8rem;font-weight:600;color:var(--h-pink-700); }
+    [data-theme="dark"] .demo-col { background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3);color:var(--h-pink-300); }
+  </style>
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="grid.html">Grid</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link active" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item active">Grid</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Grid System</h1>
+      <p class="h-lead">Hệ thống grid 12 cột responsive. HFramework hỗ trợ cả Bootstrap-style flexbox grid (<code>h-row</code>/<code>h-col-*</code>) và CSS Grid modern (<code>h-grid</code>).</p>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Container</h2>
+      <p class="docs-section-desc">Container giới hạn chiều rộng và căn giữa nội dung.</p>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-container"&gt;...&lt;/div&gt;      &lt;!-- max-width: 1280px --&gt;
+&lt;div class="h-container-sm"&gt;...&lt;/div&gt;   &lt;!-- max-width: 640px --&gt;
+&lt;div class="h-container-md"&gt;...&lt;/div&gt;   &lt;!-- max-width: 768px --&gt;
+&lt;div class="h-container-lg"&gt;...&lt;/div&gt;   &lt;!-- max-width: 1024px --&gt;
+&lt;div class="h-container-fluid"&gt;...&lt;/div&gt;&lt;!-- full width + padding --&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Flexbox Grid (Bootstrap-style)</h2>
+      <p class="docs-section-desc">12-column grid dùng <code>h-row</code> và <code>h-col-*</code>. Hỗ trợ breakpoints: <code>sm</code> (576px), <code>md</code> (768px), <code>lg</code> (1024px).</p>
+      <div class="docs-preview" style="flex-direction:column;gap:8px;width:100%;">
+        <div class="h-row" style="width:100%;margin:0;">
+          <div class="h-col-12"><div class="demo-col">col-12</div></div>
+        </div>
+        <div class="h-row" style="width:100%;">
+          <div class="h-col-6"><div class="demo-col">col-6</div></div>
+          <div class="h-col-6"><div class="demo-col">col-6</div></div>
+        </div>
+        <div class="h-row" style="width:100%;">
+          <div class="h-col-4"><div class="demo-col">col-4</div></div>
+          <div class="h-col-4"><div class="demo-col">col-4</div></div>
+          <div class="h-col-4"><div class="demo-col">col-4</div></div>
+        </div>
+        <div class="h-row" style="width:100%;">
+          <div class="h-col-3"><div class="demo-col">col-3</div></div>
+          <div class="h-col-3"><div class="demo-col">col-3</div></div>
+          <div class="h-col-3"><div class="demo-col">col-3</div></div>
+          <div class="h-col-3"><div class="demo-col">col-3</div></div>
+        </div>
+        <div class="h-row" style="width:100%;">
+          <div class="h-col-8"><div class="demo-col">col-8</div></div>
+          <div class="h-col-4"><div class="demo-col">col-4</div></div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-row"&gt;
+  &lt;div class="h-col-6"&gt;Half&lt;/div&gt;
+  &lt;div class="h-col-6"&gt;Half&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="h-row"&gt;
+  &lt;div class="h-col-4"&gt;One third&lt;/div&gt;
+  &lt;div class="h-col-4"&gt;One third&lt;/div&gt;
+  &lt;div class="h-col-4"&gt;One third&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Responsive: full on mobile, 3 cols on md --&gt;
+&lt;div class="h-row"&gt;
+  &lt;div class="h-col-12 h-col-md-4"&gt;...&lt;/div&gt;
+  &lt;div class="h-col-12 h-col-md-4"&gt;...&lt;/div&gt;
+  &lt;div class="h-col-12 h-col-md-4"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">CSS Grid (Modern)</h2>
+      <p class="docs-section-desc">CSS Grid với utility classes <code>h-grid-*</code> và <code>h-gap-*</code>. Đơn giản hơn, responsive tự động trên mobile.</p>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;width:100%;">
+        <div class="h-grid h-grid-2 h-gap-3" style="width:100%;">
+          <div class="demo-col">grid-2 col 1</div>
+          <div class="demo-col">grid-2 col 2</div>
+        </div>
+        <div class="h-grid h-grid-3 h-gap-3" style="width:100%;">
+          <div class="demo-col">grid-3 col 1</div>
+          <div class="demo-col">grid-3 col 2</div>
+          <div class="demo-col">grid-3 col 3</div>
+        </div>
+        <div class="h-grid h-grid-4 h-gap-3" style="width:100%;">
+          <div class="demo-col">1</div>
+          <div class="demo-col">2</div>
+          <div class="demo-col">3</div>
+          <div class="demo-col">4</div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- 2 columns with gap --&gt;
+&lt;div class="h-grid h-grid-2 h-gap-4"&gt;
+  &lt;div&gt;Item 1&lt;/div&gt;
+  &lt;div&gt;Item 2&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 3 columns --&gt;
+&lt;div class="h-grid h-grid-3 h-gap-6"&gt;
+  &lt;div&gt;Card 1&lt;/div&gt;
+  &lt;div&gt;Card 2&lt;/div&gt;
+  &lt;div&gt;Card 3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gap sizes: h-gap-1, h-gap-2, h-gap-3, h-gap-4, h-gap-6, h-gap-8 --&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Flexbox Utilities</h2>
+      <p class="docs-section-desc">Utility classes để build layout với flexbox.</p>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Flex row centered --&gt;
+&lt;div class="h-flex h-items-center h-justify-between"&gt;
+  &lt;span&gt;Left&lt;/span&gt;
+  &lt;span&gt;Right&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Flex column --&gt;
+&lt;div class="h-flex h-flex-col h-gap-4"&gt;
+  &lt;div&gt;Item 1&lt;/div&gt;
+  &lt;div&gt;Item 2&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Classes:
+  h-flex, h-flex-col, h-flex-row, h-flex-wrap
+  h-items-start, h-items-center, h-items-end
+  h-justify-start, h-justify-center, h-justify-end, h-justify-between
+  h-flex-1, h-flex-none, h-flex-shrink-0
+--&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="typography.html" class="h-btn h-btn-ghost h-btn-rounded">← Typography</a>
+      <a href="buttons.html" class="h-btn h-btn-outline h-btn-rounded">Buttons →</a>
+    </div>
+  </main>
+</div>
+<script src="../h.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilities — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+  <style>
+    .util-demo { background:var(--h-pink-100);border-radius:var(--h-radius-md);padding:8px 12px;font-size:.8rem;color:var(--h-pink-700);border:1px solid var(--h-pink-200); }
+    [data-theme="dark"] .util-demo { background:rgba(236,72,153,.1);color:var(--h-pink-300);border-color:rgba(236,72,153,.2); }
+    .util-table-body td:first-child code { white-space:nowrap; }
+  </style>
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link active" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link active" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">On this page</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="#spacing">Spacing</a></li>
+        <li><a class="h-sidebar-link" href="#display">Display</a></li>
+        <li><a class="h-sidebar-link" href="#flex">Flexbox</a></li>
+        <li><a class="h-sidebar-link" href="#sizing">Sizing</a></li>
+        <li><a class="h-sidebar-link" href="#colors">Colors</a></li>
+        <li><a class="h-sidebar-link" href="#borders">Borders</a></li>
+        <li><a class="h-sidebar-link" href="#shadows">Shadows</a></li>
+        <li><a class="h-sidebar-link" href="#position">Position</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item active">Utilities</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Utilities</h1>
+      <p class="h-lead">200+ utility classes kiểu Tailwind cho spacing, display, flexbox, colors, borders, shadows. Dùng kết hợp với components để build layout nhanh.</p>
+    </div>
+
+    <div class="docs-section" id="spacing">
+      <h2 class="docs-section-title">Spacing — Margin &amp; Padding</h2>
+      <p class="docs-section-desc">Scale: <code>1=0.25rem</code>, <code>2=0.5rem</code>, <code>3=0.75rem</code>, <code>4=1rem</code>, <code>6=1.5rem</code>, <code>8=2rem</code>.</p>
+      <div class="h-table-wrapper">
+        <table class="h-table util-table-body">
+          <thead><tr><th>Class</th><th>CSS</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>h-m-4</code></td><td>margin: 1rem</td><td>16px all sides</td></tr>
+            <tr><td><code>h-mt-4</code></td><td>margin-top: 1rem</td><td>16px top</td></tr>
+            <tr><td><code>h-mb-4</code></td><td>margin-bottom: 1rem</td><td>16px bottom</td></tr>
+            <tr><td><code>h-mx-auto</code></td><td>margin: 0 auto</td><td>Center horizontally</td></tr>
+            <tr><td><code>h-ml-auto</code></td><td>margin-left: auto</td><td>Push right</td></tr>
+            <tr><td><code>h-p-4</code></td><td>padding: 1rem</td><td>16px all sides</td></tr>
+            <tr><td><code>h-px-4</code></td><td>padding: 0 1rem</td><td>16px horizontal</td></tr>
+            <tr><td><code>h-py-4</code></td><td>padding: 1rem 0</td><td>16px vertical</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="h-code-block" style="margin-top:16px;"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-p-6"&gt;Padding 24px&lt;/div&gt;
+&lt;div class="h-mt-4 h-mb-8"&gt;Margin top 16px, bottom 32px&lt;/div&gt;
+&lt;div class="h-mx-auto" style="max-width:400px;"&gt;Centered&lt;/div&gt;
+&lt;div class="h-ml-auto"&gt;Pushed right&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section" id="display">
+      <h2 class="docs-section-title">Display &amp; Visibility</h2>
+      <div class="h-table-wrapper">
+        <table class="h-table util-table-body">
+          <thead><tr><th>Class</th><th>CSS</th></tr></thead>
+          <tbody>
+            <tr><td><code>h-block</code></td><td>display: block</td></tr>
+            <tr><td><code>h-inline-block</code></td><td>display: inline-block</td></tr>
+            <tr><td><code>h-inline</code></td><td>display: inline</td></tr>
+            <tr><td><code>h-flex</code></td><td>display: flex</td></tr>
+            <tr><td><code>h-grid</code></td><td>display: grid</td></tr>
+            <tr><td><code>h-hidden</code></td><td>display: none</td></tr>
+            <tr><td><code>h-invisible</code></td><td>visibility: hidden</td></tr>
+            <tr><td><code>h-hidden-mobile</code></td><td>display: none (≤768px)</td></tr>
+            <tr><td><code>h-hidden-desktop</code></td><td>display: none (>768px)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="docs-section" id="flex">
+      <h2 class="docs-section-title">Flexbox</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;width:100%;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="h-flex h-items-center h-justify-between h-border h-rounded h-p-3" style="width:100%;background:var(--h-bg-secondary);">
+            <span class="h-text-sm h-text-muted">h-justify-between</span>
+            <span class="h-badge h-badge-primary">→</span>
+          </div>
+          <div class="h-flex h-items-center h-justify-center h-gap-3 h-border h-rounded h-p-3" style="width:100%;background:var(--h-bg-secondary);">
+            <div class="util-demo">A</div>
+            <div class="util-demo">B</div>
+            <div class="util-demo">C</div>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Row centered --&gt;
+&lt;div class="h-flex h-items-center h-justify-center h-gap-4"&gt;
+  &lt;div&gt;A&lt;/div&gt;&lt;div&gt;B&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Space between --&gt;
+&lt;div class="h-flex h-items-center h-justify-between"&gt;
+  &lt;span&gt;Left&lt;/span&gt;
+  &lt;span&gt;Right&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Column --&gt;
+&lt;div class="h-flex h-flex-col h-gap-3"&gt;
+  &lt;div&gt;Item 1&lt;/div&gt;
+  &lt;div&gt;Item 2&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- All flex classes:
+  h-flex, h-flex-col, h-flex-row, h-flex-wrap, h-flex-nowrap
+  h-items-start/center/end/stretch
+  h-justify-start/center/end/between/around
+  h-flex-1, h-flex-none, h-flex-shrink-0
+  h-self-start/center/end
+--&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section" id="sizing">
+      <h2 class="docs-section-title">Sizing</h2>
+      <div class="h-table-wrapper">
+        <table class="h-table util-table-body">
+          <thead><tr><th>Class</th><th>CSS</th></tr></thead>
+          <tbody>
+            <tr><td><code>h-w-full</code></td><td>width: 100%</td></tr>
+            <tr><td><code>h-h-full</code></td><td>height: 100%</td></tr>
+            <tr><td><code>h-min-h-screen</code></td><td>min-height: 100vh</td></tr>
+            <tr><td><code>h-overflow-hidden</code></td><td>overflow: hidden</td></tr>
+            <tr><td><code>h-overflow-auto</code></td><td>overflow: auto</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="docs-section" id="colors">
+      <h2 class="docs-section-title">Colors</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:8px;align-items:flex-start;">
+        <p class="h-text-pink h-mb-0">h-text-pink — Primary pink text</p>
+        <p class="h-text-muted h-mb-0">h-text-muted — Muted text color</p>
+        <div class="h-bg-pink h-p-2 h-rounded" style="color:#fff;font-size:.8rem;display:inline-block;">h-bg-pink</div>
+        <div class="h-bg-pink-light h-p-2 h-rounded" style="font-size:.8rem;display:inline-block;border:1px solid var(--h-pink-200);">h-bg-pink-light</div>
+        <div class="h-bg-secondary h-p-2 h-rounded" style="font-size:.8rem;display:inline-block;border:1px solid var(--h-border);">h-bg-secondary</div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;p class="h-text-pink"&gt;Pink text&lt;/p&gt;
+&lt;p class="h-text-muted"&gt;Muted text&lt;/p&gt;
+&lt;div class="h-bg-pink"&gt;Pink bg&lt;/div&gt;
+&lt;div class="h-bg-pink-light"&gt;Light pink bg&lt;/div&gt;
+&lt;div class="h-bg-secondary"&gt;Secondary bg&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section" id="borders">
+      <h2 class="docs-section-title">Borders &amp; Radius</h2>
+      <div class="docs-preview" style="gap:12px;flex-wrap:wrap;">
+        <div class="h-border h-p-3" style="font-size:.75rem;">h-border</div>
+        <div class="h-border h-rounded h-p-3" style="font-size:.75rem;">h-rounded</div>
+        <div class="h-border h-rounded-lg h-p-3" style="font-size:.75rem;">h-rounded-lg</div>
+        <div class="h-border h-rounded-xl h-p-3" style="font-size:.75rem;">h-rounded-xl</div>
+        <div class="h-border h-rounded-full h-p-3 h-px-4" style="font-size:.75rem;">h-rounded-full</div>
+        <div class="h-border h-border-pink h-rounded h-p-3" style="font-size:.75rem;">h-border-pink</div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-border"&gt;With border&lt;/div&gt;
+&lt;div class="h-rounded"&gt;Rounded md (8px)&lt;/div&gt;
+&lt;div class="h-rounded-sm"&gt;Rounded sm (4px)&lt;/div&gt;
+&lt;div class="h-rounded-lg"&gt;Rounded lg (12px)&lt;/div&gt;
+&lt;div class="h-rounded-xl"&gt;Rounded xl (16px)&lt;/div&gt;
+&lt;div class="h-rounded-full"&gt;Full radius&lt;/div&gt;
+&lt;div class="h-border h-border-pink"&gt;Pink border&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section" id="shadows">
+      <h2 class="docs-section-title">Shadows (Android Elevation)</h2>
+      <div class="docs-preview" style="gap:16px;flex-wrap:wrap;">
+        <div class="h-shadow-sm h-rounded h-p-4 h-bg-secondary" style="font-size:.75rem;">h-shadow-sm</div>
+        <div class="h-shadow h-rounded h-p-4" style="background:var(--h-bg-elevated);font-size:.75rem;">h-shadow</div>
+        <div class="h-shadow-md h-rounded h-p-4" style="background:var(--h-bg-elevated);font-size:.75rem;">h-shadow-md</div>
+        <div class="h-shadow-lg h-rounded h-p-4" style="background:var(--h-bg-elevated);font-size:.75rem;">h-shadow-lg</div>
+        <div class="h-shadow-pink h-rounded h-p-4" style="background:var(--h-bg-elevated);font-size:.75rem;">h-shadow-pink</div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-shadow-sm"&gt;Small shadow&lt;/div&gt;
+&lt;div class="h-shadow"&gt;Default shadow&lt;/div&gt;
+&lt;div class="h-shadow-md"&gt;Medium shadow&lt;/div&gt;
+&lt;div class="h-shadow-lg"&gt;Large shadow&lt;/div&gt;
+&lt;div class="h-shadow-pink"&gt;Pink glow shadow&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section" id="position">
+      <h2 class="docs-section-title">Position</h2>
+      <div class="h-table-wrapper">
+        <table class="h-table util-table-body">
+          <thead><tr><th>Class</th><th>CSS</th></tr></thead>
+          <tbody>
+            <tr><td><code>h-relative</code></td><td>position: relative</td></tr>
+            <tr><td><code>h-absolute</code></td><td>position: absolute</td></tr>
+            <tr><td><code>h-fixed</code></td><td>position: fixed</td></tr>
+            <tr><td><code>h-sticky</code></td><td>position: sticky</td></tr>
+            <tr><td><code>h-top-0</code></td><td>top: 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Text Alignment</h2>
+      <div class="docs-preview" style="flex-direction:column;width:100%;">
+        <div class="h-text-left" style="width:100%;padding:8px;background:var(--h-bg-secondary);border-radius:4px;font-size:.875rem;">h-text-left</div>
+        <div class="h-text-center" style="width:100%;padding:8px;background:var(--h-bg-secondary);border-radius:4px;font-size:.875rem;">h-text-center</div>
+        <div class="h-text-right" style="width:100%;padding:8px;background:var(--h-bg-secondary);border-radius:4px;font-size:.875rem;">h-text-right</div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;p class="h-text-left"&gt;Left aligned&lt;/p&gt;
+&lt;p class="h-text-center"&gt;Centered&lt;/p&gt;
+&lt;p class="h-text-right"&gt;Right aligned&lt;/p&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-start;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="components.html" class="h-btn h-btn-ghost h-btn-rounded">← All Components</a>
+    </div>
+  </main>
+</div>
+<script src="../h.js"></script>
+</body>
+</html>

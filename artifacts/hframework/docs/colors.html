@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colors — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="colors.html">Colors</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Getting Started</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="getting-started.html">Introduction</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link active" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;">
+      <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="h-breadcrumb-item active">Colors</li>
+    </ul>
+
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Colors</h1>
+      <p class="h-lead">HFramework sử dụng hệ màu dựa trên CSS Custom Properties (variables). Màu primary là hồng (<code>--h-pink-*</code>), hỗ trợ đầy đủ dark mode.</p>
+    </div>
+
+    <!-- Pink palette -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Pink — Primary Palette</h2>
+      <p class="docs-section-desc">Màu chủ đạo của HFramework. Từ <code>--h-pink-50</code> đến <code>--h-pink-900</code>.</p>
+      <div class="h-grid h-grid-4 h-gap-3" style="margin-bottom:24px;">
+        <div class="color-swatch">
+          <div class="color-box" style="background:#FFF0F6;"></div>
+          <div class="color-name">pink-50</div>
+          <div class="color-hex">#FFF0F6</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#FFD6E7;"></div>
+          <div class="color-name">pink-100</div>
+          <div class="color-hex">#FFD6E7</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#FBCFE8;"></div>
+          <div class="color-name">pink-200 <span class="h-badge h-badge-secondary" style="font-size:.6rem;">Secondary</span></div>
+          <div class="color-hex">#FBCFE8</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#F9A8D4;"></div>
+          <div class="color-name">pink-300</div>
+          <div class="color-hex">#F9A8D4</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#F472B6;"></div>
+          <div class="color-name">pink-400</div>
+          <div class="color-hex">#F472B6</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#EC4899;border:2px solid rgba(0,0,0,.1);"></div>
+          <div class="color-name">pink-500 <span class="h-badge h-badge-primary" style="font-size:.6rem;">Primary</span></div>
+          <div class="color-hex">#EC4899</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#DB2777;"></div>
+          <div class="color-name">pink-600</div>
+          <div class="color-hex">#DB2777</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#BE185D;"></div>
+          <div class="color-name">pink-700</div>
+          <div class="color-hex">#BE185D</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#9D174D;"></div>
+          <div class="color-name">pink-800</div>
+          <div class="color-hex">#9D174D</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#831843;"></div>
+          <div class="color-name">pink-900</div>
+          <div class="color-hex">#831843</div>
+        </div>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>/* CSS Variables */
+.my-element {
+  color: var(--h-primary);          /* #EC4899 */
+  color: var(--h-primary-light);    /* #FBCFE8 */
+  color: var(--h-secondary);        /* #F9A8D4 */
+  background: var(--h-pink-50);
+  border-color: var(--h-pink-200);
+}
+
+/* Utility classes */
+&lt;p class="h-text-pink"&gt;Pink text&lt;/p&gt;
+&lt;div class="h-bg-pink"&gt;Pink background&lt;/div&gt;
+&lt;div class="h-bg-pink-light"&gt;Light pink bg&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Semantic -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Semantic Colors</h2>
+      <p class="docs-section-desc">Màu ngữ nghĩa cho các trạng thái: success, warning, danger, info.</p>
+      <div class="h-grid h-grid-4 h-gap-3" style="margin-bottom:20px;">
+        <div class="color-swatch">
+          <div class="color-box" style="background:#10B981;"></div>
+          <div class="color-name">Success</div>
+          <div class="color-hex">#10B981 — <code>--h-success</code></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#F59E0B;"></div>
+          <div class="color-name">Warning</div>
+          <div class="color-hex">#F59E0B — <code>--h-warning</code></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#EF4444;"></div>
+          <div class="color-name">Danger</div>
+          <div class="color-hex">#EF4444 — <code>--h-danger</code></div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background:#3B82F6;"></div>
+          <div class="color-name">Info</div>
+          <div class="color-hex">#3B82F6 — <code>--h-info</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neutrals -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Neutral (Gray) Palette</h2>
+      <p class="docs-section-desc">Màu xám dùng cho text, border, background. Tự động thích nghi với dark mode.</p>
+      <div class="h-grid h-grid-4 h-gap-3">
+        <div class="color-swatch"><div class="color-box" style="background:#F9FAFB;border:1px solid #eee;"></div><div class="color-name">gray-50</div><div class="color-hex">#F9FAFB</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#F3F4F6;border:1px solid #eee;"></div><div class="color-name">gray-100</div><div class="color-hex">#F3F4F6</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#E5E7EB;"></div><div class="color-name">gray-200</div><div class="color-hex">#E5E7EB</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#D1D5DB;"></div><div class="color-name">gray-300</div><div class="color-hex">#D1D5DB</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#9CA3AF;"></div><div class="color-name">gray-400</div><div class="color-hex">#9CA3AF</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#6B7280;"></div><div class="color-name">gray-500</div><div class="color-hex">#6B7280</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#374151;"></div><div class="color-name">gray-700</div><div class="color-hex">#374151</div></div>
+        <div class="color-swatch"><div class="color-box" style="background:#111827;"></div><div class="color-name">gray-900</div><div class="color-hex">#111827</div></div>
+      </div>
+    </div>
+
+    <!-- Semantic bg variables -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Theme Variables</h2>
+      <p class="docs-section-desc">Các biến CSS thay đổi theo theme (light/dark). Dùng chúng thay vì hardcode màu cụ thể để hỗ trợ dark mode tự động.</p>
+      <div class="h-table-wrapper">
+        <table class="h-table">
+          <thead><tr><th>Variable</th><th>Light</th><th>Dark</th><th>Dùng cho</th></tr></thead>
+          <tbody>
+            <tr><td><code>--h-bg</code></td><td>#FFFFFF</td><td>#0A0A0A</td><td>Background chính</td></tr>
+            <tr><td><code>--h-bg-secondary</code></td><td>#F9FAFB</td><td>#111111</td><td>Background phụ, sidebar</td></tr>
+            <tr><td><code>--h-bg-tertiary</code></td><td>#F3F4F6</td><td>#1A1A1A</td><td>Background hover, code</td></tr>
+            <tr><td><code>--h-text</code></td><td>#111827</td><td>#EDEDED</td><td>Text chính</td></tr>
+            <tr><td><code>--h-text-muted</code></td><td>#6B7280</td><td>#A1A1AA</td><td>Text phụ</td></tr>
+            <tr><td><code>--h-border</code></td><td>#E5E7EB</td><td>#2A2A2A</td><td>Border elements</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="getting-started.html" class="h-btn h-btn-ghost h-btn-rounded">← Getting Started</a>
+      <a href="typography.html" class="h-btn h-btn-outline h-btn-rounded">Typography →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>

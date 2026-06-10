@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buttons — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="colors.html">Colors</a></li>
+    <li><a class="h-nav-link active" href="buttons.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Getting Started</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="getting-started.html">Introduction</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link active" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;">
+      <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="h-breadcrumb-item">Components</li>
+      <li class="h-breadcrumb-item active">Buttons</li>
+    </ul>
+
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Buttons</h1>
+      <p class="h-lead">Buttons là thành phần UI cơ bản nhất. HFramework cung cấp 6 variants, nhiều kích thước, FAB và Button Group — tất cả với ripple effect theo phong cách Android.</p>
+    </div>
+
+    <!-- Variants -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Variants</h2>
+      <p class="docs-section-desc">6 variants: <code>primary</code>, <code>secondary</code>, <code>outline</code>, <code>ghost</code>, <code>dark</code>, <code>danger</code>, <code>success</code>.</p>
+      <div class="docs-preview">
+        <button class="h-btn h-btn-primary">Primary</button>
+        <button class="h-btn h-btn-secondary">Secondary</button>
+        <button class="h-btn h-btn-outline">Outline</button>
+        <button class="h-btn h-btn-ghost">Ghost</button>
+        <button class="h-btn h-btn-dark">Dark</button>
+        <button class="h-btn h-btn-danger">Danger</button>
+        <button class="h-btn h-btn-success">Success</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;button class="h-btn h-btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="h-btn h-btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="h-btn h-btn-outline"&gt;Outline&lt;/button&gt;
+&lt;button class="h-btn h-btn-ghost"&gt;Ghost&lt;/button&gt;
+&lt;button class="h-btn h-btn-dark"&gt;Dark&lt;/button&gt;
+&lt;button class="h-btn h-btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="h-btn h-btn-success"&gt;Success&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Sizes -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Sizes</h2>
+      <p class="docs-section-desc">5 kích thước: <code>xs</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>.</p>
+      <div class="docs-preview">
+        <button class="h-btn h-btn-primary h-btn-xs">XS</button>
+        <button class="h-btn h-btn-primary h-btn-sm">SM</button>
+        <button class="h-btn h-btn-primary">MD (default)</button>
+        <button class="h-btn h-btn-primary h-btn-lg">LG</button>
+        <button class="h-btn h-btn-primary h-btn-xl">XL</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;button class="h-btn h-btn-primary h-btn-xs"&gt;XS&lt;/button&gt;
+&lt;button class="h-btn h-btn-primary h-btn-sm"&gt;SM&lt;/button&gt;
+&lt;button class="h-btn h-btn-primary"&gt;MD (default)&lt;/button&gt;
+&lt;button class="h-btn h-btn-primary h-btn-lg"&gt;LG&lt;/button&gt;
+&lt;button class="h-btn h-btn-primary h-btn-xl"&gt;XL&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Rounded -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Rounded &amp; Full Width</h2>
+      <div class="docs-preview" style="flex-direction:column;align-items:flex-start;gap:12px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="h-btn h-btn-primary h-btn-rounded">Rounded Primary</button>
+          <button class="h-btn h-btn-outline h-btn-rounded">Rounded Outline</button>
+          <button class="h-btn h-btn-dark h-btn-rounded">Rounded Dark</button>
+        </div>
+        <button class="h-btn h-btn-primary h-btn-full">Full Width Button</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Rounded --&gt;
+&lt;button class="h-btn h-btn-primary h-btn-rounded"&gt;Rounded&lt;/button&gt;
+
+&lt;!-- Full width --&gt;
+&lt;button class="h-btn h-btn-primary h-btn-full"&gt;Full Width&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Icon buttons -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Icon Buttons</h2>
+      <p class="docs-section-desc">Nút chỉ có icon, hình vuông cân đối. Thêm <code>h-btn-icon</code>.</p>
+      <div class="docs-preview">
+        <button class="h-btn h-btn-primary h-btn-icon h-btn-sm">♥</button>
+        <button class="h-btn h-btn-primary h-btn-icon">★</button>
+        <button class="h-btn h-btn-primary h-btn-icon h-btn-lg">✎</button>
+        <button class="h-btn h-btn-outline h-btn-icon">⬡</button>
+        <button class="h-btn h-btn-ghost h-btn-icon">✕</button>
+        <button class="h-btn h-btn-dark h-btn-icon h-btn-rounded">↑</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;button class="h-btn h-btn-primary h-btn-icon"&gt;★&lt;/button&gt;
+&lt;button class="h-btn h-btn-outline h-btn-icon"&gt;♥&lt;/button&gt;
+
+&lt;!-- With sizes --&gt;
+&lt;button class="h-btn h-btn-primary h-btn-icon h-btn-sm"&gt;♥&lt;/button&gt;
+&lt;button class="h-btn h-btn-primary h-btn-icon h-btn-lg"&gt;★&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Button Group -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Button Group</h2>
+      <p class="docs-section-desc">Nhóm các button lại thành một dãy liền kề.</p>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;align-items:flex-start;">
+        <div class="h-btn-group">
+          <button class="h-btn h-btn-outline">Left</button>
+          <button class="h-btn h-btn-outline">Middle</button>
+          <button class="h-btn h-btn-outline">Right</button>
+        </div>
+        <div class="h-btn-group">
+          <button class="h-btn h-btn-primary">Day</button>
+          <button class="h-btn h-btn-outline">Week</button>
+          <button class="h-btn h-btn-outline">Month</button>
+        </div>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;div class="h-btn-group"&gt;
+  &lt;button class="h-btn h-btn-outline"&gt;Left&lt;/button&gt;
+  &lt;button class="h-btn h-btn-outline"&gt;Middle&lt;/button&gt;
+  &lt;button class="h-btn h-btn-outline"&gt;Right&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">FAB — Floating Action Button</h2>
+      <p class="docs-section-desc">Nút hành động nổi theo phong cách Android Material Design. Mặc định cố định ở góc dưới phải. Thêm <code>h-fab-extended</code> để có text.</p>
+      <div class="docs-preview" style="flex-wrap:wrap;gap:16px;position:relative;min-height:80px;">
+        <button class="h-fab h-fab-sm" style="position:static;">+</button>
+        <button class="h-fab" style="position:static;">✎</button>
+        <button class="h-fab h-fab-lg" style="position:static;">★</button>
+        <button class="h-fab h-fab-extended" style="position:static;">
+          <span>+</span> New Item
+        </button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Standard FAB (fixed bottom-right) --&gt;
+&lt;button class="h-fab"&gt;+&lt;/button&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;button class="h-fab h-fab-sm"&gt;+&lt;/button&gt;
+&lt;button class="h-fab h-fab-lg"&gt;+&lt;/button&gt;
+
+&lt;!-- Extended FAB with text --&gt;
+&lt;button class="h-fab h-fab-extended"&gt;
+  &lt;span&gt;+&lt;/span&gt; New Item
+&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Disabled -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Disabled State</h2>
+      <div class="docs-preview">
+        <button class="h-btn h-btn-primary" disabled>Primary Disabled</button>
+        <button class="h-btn h-btn-outline" disabled>Outline Disabled</button>
+        <button class="h-btn h-btn-primary disabled">CSS Disabled</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- HTML disabled attribute --&gt;
+&lt;button class="h-btn h-btn-primary" disabled&gt;Disabled&lt;/button&gt;
+
+&lt;!-- CSS class (for &lt;a&gt; tags) --&gt;
+&lt;a class="h-btn h-btn-primary disabled" href="#"&gt;Disabled Link&lt;/a&gt;</code></pre>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="grid.html" class="h-btn h-btn-ghost h-btn-rounded">← Grid</a>
+      <a href="cards.html" class="h-btn h-btn-outline h-btn-rounded">Cards →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>

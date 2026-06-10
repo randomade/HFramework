@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forms — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="forms.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link active" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item">Components</li><li class="h-breadcrumb-item active">Forms</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Forms</h1>
+      <p class="h-lead">Form elements với focus ring hồng, validation states, input groups, checkbox, radio, switch (Android style) và range slider.</p>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Input</h2>
+      <div class="docs-preview" style="flex-direction:column;align-items:stretch;gap:16px;max-width:400px;width:100%;">
+        <div class="h-form-group" style="margin:0;">
+          <label class="h-label">Email address</label>
+          <input type="email" class="h-input" placeholder="name@example.com" />
+          <span class="h-form-hint">Chúng tôi sẽ không chia sẻ email của bạn.</span>
+        </div>
+        <div class="h-form-group" style="margin:0;">
+          <label class="h-label h-label-required">Password</label>
+          <input type="password" class="h-input" placeholder="••••••••" />
+        </div>
+        <div class="h-form-group" style="margin:0;">
+          <label class="h-label">Error state</label>
+          <input type="text" class="h-input error" value="Wrong input" />
+          <span class="h-form-error">⚠ Giá trị không hợp lệ.</span>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-form-group"&gt;
+  &lt;label class="h-label"&gt;Email&lt;/label&gt;
+  &lt;input type="email" class="h-input" placeholder="name@example.com" /&gt;
+  &lt;span class="h-form-hint"&gt;Hint text here&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Required field --&gt;
+&lt;label class="h-label h-label-required"&gt;Name&lt;/label&gt;
+
+&lt;!-- Error state --&gt;
+&lt;input class="h-input error" /&gt;
+&lt;span class="h-form-error"&gt;⚠ Error message&lt;/span&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Input Sizes</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:10px;max-width:400px;width:100%;">
+        <input class="h-input h-input-sm" placeholder="Small input" />
+        <input class="h-input" placeholder="Default input" />
+        <input class="h-input h-input-lg" placeholder="Large input" />
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;input class="h-input h-input-sm" placeholder="Small" /&gt;
+&lt;input class="h-input" placeholder="Default" /&gt;
+&lt;input class="h-input h-input-lg" placeholder="Large" /&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Input with Icon</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:10px;max-width:400px;width:100%;">
+        <div class="h-input-group">
+          <svg class="h-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" class="h-input" placeholder="Search..." />
+        </div>
+        <div class="h-input-group icon-right">
+          <input type="email" class="h-input" placeholder="Email address" />
+          <svg class="h-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Icon left (default) --&gt;
+&lt;div class="h-input-group"&gt;
+  &lt;svg class="h-input-icon"&gt;...&lt;/svg&gt;
+  &lt;input class="h-input" placeholder="Search..." /&gt;
+&lt;/div&gt;
+
+&lt;!-- Icon right --&gt;
+&lt;div class="h-input-group icon-right"&gt;
+  &lt;input class="h-input" placeholder="Email..." /&gt;
+  &lt;svg class="h-input-icon"&gt;...&lt;/svg&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Select &amp; Textarea</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;max-width:400px;width:100%;">
+        <select class="h-select">
+          <option>-- Chọn tùy chọn --</option>
+          <option>Option 1</option>
+          <option>Option 2</option>
+          <option>Option 3</option>
+        </select>
+        <textarea class="h-textarea" placeholder="Nhập nội dung..." rows="3"></textarea>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;select class="h-select"&gt;
+  &lt;option&gt;Option 1&lt;/option&gt;
+  &lt;option&gt;Option 2&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;textarea class="h-textarea" rows="4" placeholder="..."&gt;&lt;/textarea&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Checkbox &amp; Radio</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;">
+        <label class="h-checkbox">
+          <input type="checkbox" checked />
+          <span class="h-checkbox-box"></span>
+          Checkbox checked
+        </label>
+        <label class="h-checkbox">
+          <input type="checkbox" />
+          <span class="h-checkbox-box"></span>
+          Checkbox unchecked
+        </label>
+        <label class="h-radio">
+          <input type="radio" name="demo" checked />
+          <span class="h-radio-circle"></span>
+          Radio option A
+        </label>
+        <label class="h-radio">
+          <input type="radio" name="demo" />
+          <span class="h-radio-circle"></span>
+          Radio option B
+        </label>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;label class="h-checkbox"&gt;
+  &lt;input type="checkbox" /&gt;
+  &lt;span class="h-checkbox-box"&gt;&lt;/span&gt;
+  Checkbox label
+&lt;/label&gt;
+
+&lt;label class="h-radio"&gt;
+  &lt;input type="radio" name="group" /&gt;
+  &lt;span class="h-radio-circle"&gt;&lt;/span&gt;
+  Radio label
+&lt;/label&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Switch — Android Toggle</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:14px;">
+        <label class="h-switch">
+          <input type="checkbox" checked />
+          <div class="h-switch-track"><span class="h-switch-thumb"></span></div>
+          <span class="h-switch-label">Notifications (On)</span>
+        </label>
+        <label class="h-switch">
+          <input type="checkbox" />
+          <div class="h-switch-track"><span class="h-switch-thumb"></span></div>
+          <span class="h-switch-label">Dark Mode (Off)</span>
+        </label>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;label class="h-switch"&gt;
+  &lt;input type="checkbox" /&gt;
+  &lt;div class="h-switch-track"&gt;
+    &lt;span class="h-switch-thumb"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span class="h-switch-label"&gt;Label&lt;/span&gt;
+&lt;/label&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Range Slider</h2>
+      <div class="docs-preview" style="flex-direction:column;gap:12px;max-width:400px;width:100%;">
+        <input type="range" class="h-range" min="0" max="100" value="65" />
+        <input type="range" class="h-range" min="0" max="100" value="30" />
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;input type="range" class="h-range" min="0" max="100" value="65" /&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="cards.html" class="h-btn h-btn-ghost h-btn-rounded">← Cards</a>
+      <a href="components.html" class="h-btn h-btn-outline h-btn-rounded">All Components →</a>
+    </div>
+  </main>
+</div>
+<script src="../h.js"></script>
+</body>
+</html>

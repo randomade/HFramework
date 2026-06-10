@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link active" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="colors.html">Colors</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Getting Started</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link active" href="getting-started.html">Introduction</a></li>
+        <li><a class="h-sidebar-link" href="getting-started.html#install">Installation</a></li>
+        <li><a class="h-sidebar-link" href="getting-started.html#structure">File Structure</a></li>
+        <li><a class="h-sidebar-link" href="getting-started.html#darkmode">Dark Mode</a></li>
+        <li><a class="h-sidebar-link" href="getting-started.html#jsapi">JS API</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <!-- Breadcrumb -->
+    <ul class="h-breadcrumb" style="margin-bottom:24px;">
+      <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="h-breadcrumb-item active">Getting Started</li>
+    </ul>
+
+    <div class="docs-section">
+      <div class="h-badge h-badge-primary" style="margin-bottom:12px;">Documentation</div>
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Getting Started</h1>
+      <p class="h-lead" style="margin-bottom:0;">HFramework — CSS &amp; JS framework lấy cảm hứng từ Android Material, Tailwind, Bootstrap và Vercel. Không cần npm, không cần build tool.</p>
+    </div>
+
+    <div class="docs-section" id="install">
+      <h2 class="docs-section-title">Installation</h2>
+      <p class="docs-section-desc">Chỉ cần thêm 2 dòng vào <code>&lt;head&gt;</code> và trước <code>&lt;/body&gt;</code>:</p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;My App&lt;/title&gt;
+
+  &lt;!-- HFramework CSS --&gt;
+  &lt;link rel="stylesheet" href="h.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Your content here --&gt;
+  &lt;button class="h-btn h-btn-primary"&gt;Hello HFramework!&lt;/button&gt;
+
+  &lt;!-- HFramework JS (before &lt;/body&gt;) --&gt;
+  &lt;script src="h.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="h-alert h-alert-primary" style="margin-top:20px;">
+        <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>Lưu ý:</strong> Đặt <code>h.js</code> trước <code>&lt;/body&gt;</code> để đảm bảo DOM đã sẵn sàng khi JS chạy. HFramework tự động khởi tạo tất cả component khi DOM ready.</div>
+      </div>
+    </div>
+
+    <div class="docs-section" id="structure">
+      <h2 class="docs-section-title">File Structure</h2>
+      <p class="docs-section-desc">HFramework chỉ có 2 file chính:</p>
+      <div class="h-code-block">
+        <pre><code>project/
+├── index.html        ← Trang của bạn
+├── h.css             ← HFramework CSS Framework
+└── h.js              ← HFramework JS Framework</code></pre>
+      </div>
+      <div class="h-grid h-grid-2 h-gap-4" style="margin-top:20px;">
+        <div class="h-card h-card-pink h-p-5">
+          <h5 style="font-weight:700;margin-bottom:8px;">📄 h.css</h5>
+          <ul style="font-size:.875rem;color:var(--h-text-muted);list-style:none;display:flex;flex-direction:column;gap:4px;">
+            <li>✓ CSS Variables (colors, spacing, radius)</li>
+            <li>✓ Reset &amp; Base styles</li>
+            <li>✓ Typography system</li>
+            <li>✓ Grid &amp; Flexbox utilities</li>
+            <li>✓ 40+ Component styles</li>
+            <li>✓ Dark mode support</li>
+            <li>✓ Responsive breakpoints</li>
+          </ul>
+        </div>
+        <div class="h-card h-card-pink h-p-5">
+          <h5 style="font-weight:700;margin-bottom:8px;">⚡ h.js</h5>
+          <ul style="font-size:.875rem;color:var(--h-text-muted);list-style:none;display:flex;flex-direction:column;gap:4px;">
+            <li>✓ H.theme — Dark/light mode toggle</li>
+            <li>✓ H.modal — Modal open/close</li>
+            <li>✓ H.tabs — Tab switching</li>
+            <li>✓ H.accordion — Accordion toggle</li>
+            <li>✓ H.toast — Toast notifications</li>
+            <li>✓ H.dropdown — Dropdown menus</li>
+            <li>✓ H.ripple — Android ripple effect</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="docs-section" id="darkmode">
+      <h2 class="docs-section-title">Dark Mode</h2>
+      <p class="docs-section-desc">HFramework hỗ trợ dark mode thông qua <code>data-theme="dark"</code> trên <code>&lt;html&gt;</code>. Theme được lưu vào localStorage và tự động áp dụng khi load lại trang.</p>
+
+      <div class="docs-preview">
+        <button class="h-btn h-btn-dark" data-h-theme-toggle><span data-h-theme-icon>🌙</span> Toggle Theme</button>
+        <button class="h-btn h-btn-ghost" onclick="H.theme.set('light')">Light</button>
+        <button class="h-btn h-btn-ghost" onclick="H.theme.set('dark')">Dark</button>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Nút toggle tự động (data attribute) --&gt;
+&lt;button data-h-theme-toggle&gt;
+  &lt;span data-h-theme-icon&gt;🌙&lt;/span&gt;
+  Toggle Theme
+&lt;/button&gt;
+
+&lt;!-- JS API --&gt;
+&lt;script&gt;
+H.theme.toggle();         // Toggle dark/light
+H.theme.set('dark');      // Bật dark mode
+H.theme.set('light');     // Tắt dark mode
+H.theme.get();            // Lấy theme hiện tại ('dark'/'light')
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="docs-section" id="jsapi">
+      <h2 class="docs-section-title">JS API Reference</h2>
+      <p class="docs-section-desc">Tất cả chức năng của HFramework đều available qua object <code>H</code> trên <code>window</code>.</p>
+
+      <div class="h-table-wrapper">
+        <table class="h-table">
+          <thead>
+            <tr>
+              <th>API</th>
+              <th>Mô tả</th>
+              <th>Ví dụ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>H.theme.toggle()</code></td><td>Toggle dark/light mode</td><td><code>H.theme.toggle()</code></td></tr>
+            <tr><td><code>H.theme.set(theme)</code></td><td>Set theme cụ thể</td><td><code>H.theme.set('dark')</code></td></tr>
+            <tr><td><code>H.modal.open(id)</code></td><td>Mở modal theo ID</td><td><code>H.modal.open('my-modal')</code></td></tr>
+            <tr><td><code>H.modal.close(id)</code></td><td>Đóng modal</td><td><code>H.modal.close('my-modal')</code></td></tr>
+            <tr><td><code>H.toast.success(msg)</code></td><td>Toast thành công</td><td><code>H.toast.success('Done!')</code></td></tr>
+            <tr><td><code>H.toast.error(msg)</code></td><td>Toast lỗi</td><td><code>H.toast.error('Error!')</code></td></tr>
+            <tr><td><code>H.toast.warning(msg)</code></td><td>Toast cảnh báo</td><td><code>H.toast.warning('Warning!')</code></td></tr>
+            <tr><td><code>H.toast.info(msg)</code></td><td>Toast thông tin</td><td><code>H.toast.info('Info!')</code></td></tr>
+            <tr><td><code>H.progress.set(el, val)</code></td><td>Set giá trị progress bar</td><td><code>H.progress.set('#bar', 75)</code></td></tr>
+            <tr><td><code>H.progress.animate(el, from, to)</code></td><td>Animate progress bar</td><td><code>H.progress.animate('#bar', 0, 80)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="h-alert h-alert-success" style="margin-top:20px;">
+        <svg class="h-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>Auto-init:</strong> HFramework tự động khởi tạo tất cả component khi DOM ready. Bạn không cần gọi <code>H.init()</code> thủ công.</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display:flex;justify-content:flex-end;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="colors.html" class="h-btn h-btn-outline h-btn-rounded">Colors →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>

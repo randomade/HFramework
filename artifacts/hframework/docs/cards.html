@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cards — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link active" href="cards.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+  </div>
+</nav>
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link active" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+  </aside>
+  <main class="docs-content">
+    <ul class="h-breadcrumb" style="margin-bottom:24px;"><li class="h-breadcrumb-item"><a href="../index.html">Home</a></li><li class="h-breadcrumb-item">Components</li><li class="h-breadcrumb-item active">Cards</li></ul>
+    <div class="docs-section">
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">Cards</h1>
+      <p class="h-lead">Cards là container linh hoạt để hiển thị nội dung. HFramework có 5 variants: default, elevated, flat, pink, glass — với hover animation tùy chọn.</p>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Basic Card</h2>
+      <div class="docs-preview h-gap-4">
+        <div class="h-card" style="width:240px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title">Card Title</h5>
+            <p class="h-card-text">Đây là nội dung của card. Có thể chứa bất kỳ element HTML nào.</p>
+            <button class="h-btn h-btn-primary h-btn-sm">Action</button>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-card"&gt;
+  &lt;div class="h-card-body"&gt;
+    &lt;h5 class="h-card-title"&gt;Card Title&lt;/h5&gt;
+    &lt;p class="h-card-text"&gt;Card content...&lt;/p&gt;
+    &lt;button class="h-btn h-btn-primary h-btn-sm"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">With Header &amp; Footer</h2>
+      <div class="docs-preview">
+        <div class="h-card" style="width:300px;">
+          <div class="h-card-header">
+            <span class="h-card-title" style="font-size:.9rem;margin:0;">Card Header</span>
+            <span class="h-badge h-badge-primary">New</span>
+          </div>
+          <div class="h-card-body">
+            <p class="h-card-text">Nội dung card với header và footer.</p>
+          </div>
+          <div class="h-card-footer">
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button class="h-btn h-btn-ghost h-btn-sm">Cancel</button>
+              <button class="h-btn h-btn-primary h-btn-sm">Confirm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-card"&gt;
+  &lt;div class="h-card-header"&gt;
+    &lt;span class="h-card-title"&gt;Header&lt;/span&gt;
+    &lt;span class="h-badge h-badge-primary"&gt;New&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="h-card-body"&gt;Content...&lt;/div&gt;
+  &lt;div class="h-card-footer"&gt;
+    &lt;button class="h-btn h-btn-primary h-btn-sm"&gt;OK&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Card Variants</h2>
+      <div class="docs-preview h-gap-4" style="flex-wrap:wrap;align-items:flex-start;">
+        <div class="h-card h-card-hover" style="width:200px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title" style="font-size:.9rem;">Hover Card</h5>
+            <p class="h-card-text" style="font-size:.8rem;">Hover để xem hiệu ứng.</p>
+          </div>
+        </div>
+        <div class="h-card h-card-elevated" style="width:200px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title" style="font-size:.9rem;">Elevated</h5>
+            <p class="h-card-text" style="font-size:.8rem;">Android Material elevation.</p>
+          </div>
+        </div>
+        <div class="h-card h-card-flat" style="width:200px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title" style="font-size:.9rem;">Flat</h5>
+            <p class="h-card-text" style="font-size:.8rem;">Không border, nền secondary.</p>
+          </div>
+        </div>
+        <div class="h-card h-card-pink" style="width:200px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title" style="font-size:.9rem;">Pink Accent</h5>
+            <p class="h-card-text" style="font-size:.8rem;">Border hồng ở trên.</p>
+          </div>
+        </div>
+        <div class="h-card h-card-glass" style="width:200px;">
+          <div class="h-card-body">
+            <h5 class="h-card-title" style="font-size:.9rem;">Glass</h5>
+            <p class="h-card-text" style="font-size:.8rem;">Glassmorphism effect.</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;!-- Hover animation --&gt;
+&lt;div class="h-card h-card-hover"&gt;...&lt;/div&gt;
+
+&lt;!-- Android elevation shadow --&gt;
+&lt;div class="h-card h-card-elevated"&gt;...&lt;/div&gt;
+
+&lt;!-- Flat (no border) --&gt;
+&lt;div class="h-card h-card-flat"&gt;...&lt;/div&gt;
+
+&lt;!-- Pink top border --&gt;
+&lt;div class="h-card h-card-pink"&gt;...&lt;/div&gt;
+
+&lt;!-- Glassmorphism --&gt;
+&lt;div class="h-card h-card-glass"&gt;...&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Card với Image</h2>
+      <div class="docs-preview">
+        <div class="h-card h-card-hover" style="width:260px;">
+          <div style="height:140px;background:linear-gradient(135deg,var(--h-pink-300),var(--h-pink-500));display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🌸</div>
+          <div class="h-card-body">
+            <h5 class="h-card-title">Card với Image</h5>
+            <p class="h-card-subtitle">Subtitle của card</p>
+            <p class="h-card-text">Mô tả ngắn gọn về nội dung card này.</p>
+            <button class="h-btn h-btn-primary h-btn-sm h-btn-full">Read More</button>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-card h-card-hover"&gt;
+  &lt;img class="h-card-img" src="image.jpg" alt="..." /&gt;
+  &lt;div class="h-card-body"&gt;
+    &lt;h5 class="h-card-title"&gt;Title&lt;/h5&gt;
+    &lt;p class="h-card-subtitle"&gt;Subtitle&lt;/p&gt;
+    &lt;p class="h-card-text"&gt;Description...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    </div>
+
+    <div class="docs-section">
+      <h2 class="docs-section-title">Skeleton Loading</h2>
+      <p class="docs-section-desc">Dùng <code>.h-skeleton</code> để hiển thị loading state.</p>
+      <div class="docs-preview">
+        <div class="h-card" style="width:280px;">
+          <div class="h-card-body" style="display:flex;gap:12px;align-items:flex-start;">
+            <div class="h-skeleton h-skeleton-avatar"></div>
+            <div style="flex:1;">
+              <div class="h-skeleton h-skeleton-title" style="width:70%;"></div>
+              <div class="h-skeleton h-skeleton-text"></div>
+              <div class="h-skeleton h-skeleton-text" style="width:80%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-code-block"><button class="h-code-copy">Copy</button><pre><code>&lt;div class="h-skeleton h-skeleton-title"&gt;&lt;/div&gt;   &lt;!-- Title --&gt;
+&lt;div class="h-skeleton h-skeleton-text"&gt;&lt;/div&gt;    &lt;!-- Text line --&gt;
+&lt;div class="h-skeleton h-skeleton-avatar"&gt;&lt;/div&gt;  &lt;!-- Avatar circle --&gt;
+&lt;div class="h-skeleton h-skeleton-img"&gt;&lt;/div&gt;     &lt;!-- Image --&gt;</code></pre></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--h-border);">
+      <a href="buttons.html" class="h-btn h-btn-ghost h-btn-rounded">← Buttons</a>
+      <a href="forms.html" class="h-btn h-btn-outline h-btn-rounded">Forms →</a>
+    </div>
+  </main>
+</div>
+<script src="../h.js"></script>
+</body>
+</html>
