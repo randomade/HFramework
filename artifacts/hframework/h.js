@@ -486,6 +486,143 @@
     }
   };
 
+  /* ── Wireframe Custom Element ──────────────────────────── */
+  H.wireframe = {
+
+    /* Tag icon map */
+    _tagIcons: {
+      header:  '▤ header',  nav:     '≡ nav',      hero:    '★ hero',
+      section: '§ section', footer:  '◫ footer',   sidebar: '⊟ sidebar',
+      cta:     '▲ cta',     grid:    '⊞ grid',      card:    '▣ card',
+      form:    '⊡ form',    aside:   '◈ aside',     banner:  '◉ banner',
+      modal:   '⧠ modal',   list:    '≔ list',       media:   '⬡ media'
+    },
+
+    /* Process a single <wireframe> element */
+    _process: function (el) {
+      if (el.getAttribute('data-h-wire-init')) return;
+      el.setAttribute('data-h-wire-init', '1');
+
+      var wireId   = el.getAttribute('wire') || '';
+      var wireName = el.getAttribute('wire-name') || '';
+      var wireTag  = el.getAttribute('wire-tag') || '';
+      var wireNote = el.getAttribute('wire-note') || '';
+
+      /* ARIA */
+      el.setAttribute('role', 'region');
+      if (wireName) el.setAttribute('aria-label', wireName);
+
+      /* ① Tag pill — top right */
+      if (wireTag) {
+        var tagEl = document.createElement('span');
+        tagEl.className = 'h-wire-tag-pill';
+        tagEl.textContent = H.wireframe._tagIcons[wireTag] || wireTag;
+        el.insertBefore(tagEl, el.firstChild);
+      }
+
+      /* ② Name label — top center */
+      if (wireName) {
+        var nameEl = document.createElement('span');
+        nameEl.className = 'h-wire-name';
+        nameEl.textContent = wireName;
+        el.insertBefore(nameEl, el.firstChild);
+      }
+
+      /* ③ Section badge — top left */
+      if (wireId) {
+        var badge = document.createElement('span');
+        badge.className = 'h-wire-badge';
+        badge.textContent = '#' + wireId;
+        el.insertBefore(badge, el.firstChild);
+      }
+
+      /* ④ Note — bottom, full-width in grid */
+      if (wireNote) {
+        var noteEl = document.createElement('span');
+        noteEl.className = 'h-wire-note';
+        noteEl.textContent = '📌 ' + wireNote;
+        el.appendChild(noteEl);
+      }
+
+      /* ⑤ Placeholder when no real content */
+      var hasRealChild = Array.from(el.children).some(function (c) {
+        return !c.classList.contains('h-wire-badge') &&
+               !c.classList.contains('h-wire-name') &&
+               !c.classList.contains('h-wire-tag-pill') &&
+               !c.classList.contains('h-wire-note') &&
+               !c.classList.contains('h-wire-placeholder');
+      });
+      if (!hasRealChild) {
+        var ph = document.createElement('div');
+        ph.className = 'h-wire-placeholder';
+        ph.innerHTML =
+          '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">' +
+          '<rect x="3" y="3" width="18" height="18" rx="2"/>' +
+          '<line x1="3" y1="9" x2="21" y2="9"/>' +
+          '<line x1="9" y1="21" x2="9" y2="9"/>' +
+          '</svg>' +
+          '<span>' + (wireName || 'Empty section') + '</span>';
+        el.appendChild(ph);
+      }
+    },
+
+    /* Render all <wireframe> elements in scope */
+    render: function (root) {
+      (root || document).querySelectorAll('wireframe').forEach(H.wireframe._process);
+    },
+
+    /* Toggle wireframe borders/labels visibility globally */
+    toggle: function () {
+      var hidden = document.body.classList.toggle('h-wireframe-hidden');
+      document.querySelectorAll('[data-h-wireframe-toggle]').forEach(function (btn) {
+        btn.textContent = hidden ? '⬜ Show Wireframe' : '⬛ Hide Wireframe';
+      });
+      return !hidden;
+    },
+
+    show: function () { document.body.classList.remove('h-wireframe-hidden'); },
+    hide: function () { document.body.classList.add('h-wireframe-hidden'); },
+
+    /* Briefly highlight a section by wire id */
+    highlight: function (wireId) {
+      document.querySelectorAll('wireframe.h-wire-highlighted').forEach(function (el) {
+        el.classList.remove('h-wire-highlighted');
+      });
+      var target = document.querySelector('wireframe[wire="' + wireId + '"]');
+      if (!target) return;
+      target.classList.add('h-wire-highlighted');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { target.classList.remove('h-wire-highlighted'); }, 2200);
+    },
+
+    /* Return an array of all wireframe metadata */
+    list: function () {
+      return Array.from(document.querySelectorAll('wireframe')).map(function (el) {
+        return {
+          id:     el.getAttribute('wire'),
+          name:   el.getAttribute('wire-name'),
+          tag:    el.getAttribute('wire-tag'),
+          cols:   el.getAttribute('wire-cols'),
+          height: el.getAttribute('wire-height'),
+          color:  el.getAttribute('wire-color'),
+          el:     el
+        };
+      });
+    },
+
+    init: function () {
+      H.wireframe.render();
+      document.querySelectorAll('[data-h-wireframe-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', H.wireframe.toggle);
+      });
+      document.querySelectorAll('[data-h-wireframe-highlight]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          H.wireframe.highlight(btn.getAttribute('data-h-wireframe-highlight'));
+        });
+      });
+    }
+  };
+
   /* ── Init all ──────────────────────────────────────────── */
   H.init = function () {
     H.theme.init();
@@ -502,6 +639,7 @@
     H.sidebar.init();
     H.ripple.init();
     H.docsSidebar.init();
+    H.wireframe.init();
   };
 
   /* Auto-init on DOM ready */

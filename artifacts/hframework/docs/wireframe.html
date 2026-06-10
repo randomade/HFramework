@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+  <style>
+    .attr-table { width:100%; border-collapse:collapse; }
+    .attr-table th, .attr-table td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--h-gray-200); font-size:.875rem; }
+    .attr-table th { background:var(--h-bg-secondary); font-weight:600; color:var(--h-text); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
+    .attr-table td code { font-size:.8rem; }
+    .attr-table tr:last-child td { border-bottom:none; }
+    [data-theme="dark"] .attr-table th { background:rgba(255,255,255,.04); }
+    [data-theme="dark"] .attr-table td { border-color:var(--h-gray-700); }
+    .demo-card { background:var(--h-bg-elevated); border:1px solid var(--h-gray-200); border-radius:var(--h-radius-xl); padding:1.5rem; }
+    [data-theme="dark"] .demo-card { border-color:var(--h-gray-700); background:rgba(255,255,255,.03); }
+    .tag-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; font-size:.75rem; font-weight:600; background:var(--h-pink-50); color:var(--h-pink-700); border:1px solid var(--h-pink-200); margin:2px; }
+  </style>
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-sm h-btn-rounded h-hidden-mobile">Get Started →</a>
+    <button class="h-navbar-toggle" data-h-navbar-toggle aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="h-mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a class="h-mobile-nav-link" href="getting-started.html">📚 Docs</a>
+  <a class="h-mobile-nav-link" href="colors.html">🎨 Colors</a>
+  <a class="h-mobile-nav-link" href="components.html">🧩 Components</a>
+  <a class="h-mobile-nav-link" href="utilities.html">🔧 Utilities</a>
+  <hr class="h-mobile-nav-divider" />
+  <div class="h-mobile-nav-actions">
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-full h-btn-rounded">Get Started →</a>
+  </div>
+</div>
+
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">✦ Special</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link active" href="wireframe.html">⬜ Wireframe</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Getting Started</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="getting-started.html">Introduction</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">On this page</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="#overview">Overview</a></li>
+        <li><a class="h-sidebar-link" href="#attributes">Attributes</a></li>
+        <li><a class="h-sidebar-link" href="#colors">Color Themes</a></li>
+        <li><a class="h-sidebar-link" href="#layout">Layout & Grid</a></li>
+        <li><a class="h-sidebar-link" href="#tags">Tag Types</a></li>
+        <li><a class="h-sidebar-link" href="#nesting">Nesting</a></li>
+        <li><a class="h-sidebar-link" href="#toggle">Toggle Mode</a></li>
+        <li><a class="h-sidebar-link" href="#jsapi">JS API</a></li>
+        <li><a class="h-sidebar-link" href="#examples">Full Examples</a></li>
+      </ul>
+    </div>
+  </aside>
+  <div class="h-sidebar-overlay" data-h-sidebar-close></div>
+
+  <main class="docs-content">
+    <button class="h-sidebar-mobile-btn" data-h-sidebar-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Docs Navigation
+    </button>
+    <ul class="h-breadcrumb" style="margin-bottom:24px;">
+      <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="h-breadcrumb-item active">Wireframe</li>
+    </ul>
+
+    <!-- Header -->
+    <div class="docs-section" id="overview">
+      <span class="h-badge h-badge-primary" style="margin-bottom:12px;display:inline-block;">✦ Special Feature</span>
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">
+        &lt;wireframe&gt;
+      </h1>
+      <p class="h-lead">
+        Custom HTML element đặc biệt của HFramework — dùng để <strong>mock up layout trang web</strong>
+        trực tiếp trong HTML. Thêm <code>wire</code>, <code>wire-name</code>, <code>wire-tag</code>
+        và nhiều attributes khác để định nghĩa từng section một cách trực quan, có label, có số thứ tự.
+      </p>
+      <div class="h-alert h-alert-info" style="margin-top:1.5rem;">
+        <strong>Không cần CSS thêm.</strong> Chỉ cần import <code>h.css</code> + <code>h.js</code> là dùng được ngay.
+        HFramework tự render labels, badges, placeholders.
+      </div>
+    </div>
+
+    <!-- Quick start -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Quick Start</h2>
+      <div class="docs-preview">
+        <wireframe wire="1" wire-name="Hero Section" wire-tag="hero" wire-height="sm" wire-note="800px wide, centered content"></wireframe>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;wireframe
+  wire="1"
+  wire-name="Hero Section"
+  wire-tag="hero"
+  wire-height="sm"
+  wire-note="800px wide, centered content"
+&gt;&lt;/wireframe&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Attributes reference -->
+    <div class="docs-section" id="attributes">
+      <h2 class="docs-section-title">Attributes</h2>
+      <p class="docs-section-desc">Tất cả attributes đều optional — dùng bao nhiêu tùy nhu cầu.</p>
+      <div style="overflow-x:auto;border-radius:var(--h-radius-xl);border:1px solid var(--h-gray-200);">
+        <table class="attr-table">
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Values</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>wire</code></td><td><code>"1"</code>, <code>"2a"</code>, <code>"hero"</code>…</td><td>Section number/ID — hiện badge #N ở góc trái</td></tr>
+            <tr><td><code>wire-name</code></td><td>Any text</td><td>Tên section — hiện label ở trên cùng giữa</td></tr>
+            <tr><td><code>wire-tag</code></td><td><code>hero</code> <code>header</code> <code>nav</code> <code>section</code> <code>footer</code> <code>sidebar</code> <code>cta</code> <code>grid</code> <code>card</code> <code>form</code> <code>aside</code> <code>banner</code> <code>modal</code> <code>list</code> <code>media</code></td><td>Loại section — hiện icon pill ở góc phải</td></tr>
+            <tr><td><code>wire-color</code></td><td><code>pink</code> <code>blue</code> <code>green</code> <code>orange</code> <code>purple</code> <code>gray</code> <code>red</code></td><td>Màu border, badge và label</td></tr>
+            <tr><td><code>wire-height</code></td><td><code>xs</code> <code>sm</code> <code>md</code> <code>lg</code> <code>xl</code> <code>full</code></td><td>Chiều cao tối thiểu (60 / 120 / 220 / 340 / 480px / 100vh)</td></tr>
+            <tr><td><code>wire-cols</code></td><td><code>1</code> <code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>auto</code></td><td>Chia children thành CSS Grid N cột (responsive)</td></tr>
+            <tr><td><code>wire-gap</code></td><td><code>xs</code> <code>sm</code> <code>md</code> <code>lg</code> <code>xl</code> <code>2xl</code></td><td>Khoảng cách giữa các cột (dùng với <code>wire-cols</code>)</td></tr>
+            <tr><td><code>wire-align</code></td><td><code>left</code> <code>center</code> <code>right</code></td><td>Canh lề nội dung bên trong</td></tr>
+            <tr><td><code>wire-pad</code></td><td><code>none</code> <code>sm</code> <code>md</code> <code>lg</code> <code>xl</code></td><td>Padding bên trong</td></tr>
+            <tr><td><code>wire-style</code></td><td><code>dashed</code> <code>solid</code> <code>dotted</code> <code>none</code></td><td>Kiểu border (mặc định dashed)</td></tr>
+            <tr><td><code>wire-label</code></td><td><code>tc</code> <code>tl</code> <code>tr</code> <code>bl</code> <code>br</code></td><td>Vị trí label (mặc định <code>tc</code> = top-center)</td></tr>
+            <tr><td><code>wire-note</code></td><td>Any text</td><td>Ghi chú annotation hiện dưới cùng</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Color themes -->
+    <div class="docs-section" id="colors">
+      <h2 class="docs-section-title">Color Themes</h2>
+      <p class="docs-section-desc">Dùng <code>wire-color</code> để phân biệt các nhóm section trong wireframe.</p>
+      <div class="docs-preview h-grid h-grid-2 h-gap-4">
+        <wireframe wire="a" wire-name="Pink (default)" wire-height="xs"></wireframe>
+        <wireframe wire="b" wire-name="Blue" wire-color="blue" wire-height="xs"></wireframe>
+        <wireframe wire="c" wire-name="Green" wire-color="green" wire-height="xs"></wireframe>
+        <wireframe wire="d" wire-name="Orange" wire-color="orange" wire-height="xs"></wireframe>
+        <wireframe wire="e" wire-name="Purple" wire-color="purple" wire-height="xs"></wireframe>
+        <wireframe wire="f" wire-name="Gray" wire-color="gray" wire-height="xs"></wireframe>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;wireframe wire="1" wire-name="Hero"    wire-color="pink"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="2" wire-name="Feature" wire-color="blue"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="3" wire-name="Pricing" wire-color="green"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="4" wire-name="Blog"    wire-color="purple"&gt;&lt;/wireframe&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Layout & Grid -->
+    <div class="docs-section" id="layout">
+      <h2 class="docs-section-title">Layout &amp; Grid</h2>
+      <p class="docs-section-desc">
+        <code>wire-cols</code> biến wireframe thành CSS Grid — children tự động xếp vào cột.
+        Responsive: co lại trên tablet &amp; mobile.
+      </p>
+      <div class="docs-preview" style="display:flex;flex-direction:column;gap:1.5rem;">
+
+        <div>
+          <p style="font-size:.8rem;color:var(--h-text-muted);margin-bottom:.5rem;font-weight:600;">wire-cols="2"</p>
+          <wireframe wire="3" wire-name="Feature Grid" wire-tag="grid" wire-cols="2" wire-gap="md">
+            <div class="demo-card h-text-center">
+              <div style="font-size:2rem;margin-bottom:.5rem;">🚀</div>
+              <strong>Fast</strong>
+              <p style="font-size:.8rem;color:var(--h-text-muted);margin-top:.25rem;">Zero build step required</p>
+            </div>
+            <div class="demo-card h-text-center">
+              <div style="font-size:2rem;margin-bottom:.5rem;">🎨</div>
+              <strong>Beautiful</strong>
+              <p style="font-size:.8rem;color:var(--h-text-muted);margin-top:.25rem;">Pink-first design system</p>
+            </div>
+          </wireframe>
+        </div>
+
+        <div>
+          <p style="font-size:.8rem;color:var(--h-text-muted);margin-bottom:.5rem;font-weight:600;">wire-cols="3"</p>
+          <wireframe wire="4" wire-name="Stats Row" wire-tag="section" wire-cols="3" wire-color="blue">
+            <div class="demo-card h-text-center"><p style="font-size:1.5rem;font-weight:900;color:var(--h-pink-500);">40+</p><p style="font-size:.8rem;">Components</p></div>
+            <div class="demo-card h-text-center"><p style="font-size:1.5rem;font-weight:900;color:var(--h-pink-500);">200+</p><p style="font-size:.8rem;">Utilities</p></div>
+            <div class="demo-card h-text-center"><p style="font-size:1.5rem;font-weight:900;color:var(--h-pink-500);">0</p><p style="font-size:.8rem;">Dependencies</p></div>
+          </wireframe>
+        </div>
+
+        <div>
+          <p style="font-size:.8rem;color:var(--h-text-muted);margin-bottom:.5rem;font-weight:600;">wire-cols="auto" (auto-fit)</p>
+          <wireframe wire="5" wire-name="Card Grid" wire-tag="grid" wire-cols="auto" wire-color="purple">
+            <div class="demo-card">Card A</div>
+            <div class="demo-card">Card B</div>
+            <div class="demo-card">Card C</div>
+            <div class="demo-card">Card D</div>
+          </wireframe>
+        </div>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- 2 cột --&gt;
+&lt;wireframe wire="3" wire-name="Features" wire-cols="2" wire-gap="lg"&gt;
+  &lt;div&gt;...&lt;/div&gt;
+  &lt;div&gt;...&lt;/div&gt;
+&lt;/wireframe&gt;
+
+&lt;!-- 3 cột --&gt;
+&lt;wireframe wire="4" wire-name="Stats" wire-cols="3" wire-color="blue"&gt;
+  &lt;div&gt;40+ Components&lt;/div&gt;
+  &lt;div&gt;200+ Utilities&lt;/div&gt;
+  &lt;div&gt;0 Dependencies&lt;/div&gt;
+&lt;/wireframe&gt;
+
+&lt;!-- Auto-fit --&gt;
+&lt;wireframe wire="5" wire-name="Card Grid" wire-cols="auto"&gt;
+  &lt;div&gt;Card A&lt;/div&gt;
+  &lt;div&gt;Card B&lt;/div&gt;
+  &lt;div&gt;Card C&lt;/div&gt;
+&lt;/wireframe&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Tag types -->
+    <div class="docs-section" id="tags">
+      <h2 class="docs-section-title">Tag Types</h2>
+      <p class="docs-section-desc">
+        <code>wire-tag</code> thêm icon pill ở góc trên phải để nhận ra ngay loại section.
+        15 tag types được hỗ trợ.
+      </p>
+      <div class="docs-preview" style="display:flex;flex-wrap:wrap;gap:.75rem;">
+        <span class="tag-badge">▤ header</span>
+        <span class="tag-badge">≡ nav</span>
+        <span class="tag-badge">★ hero</span>
+        <span class="tag-badge">§ section</span>
+        <span class="tag-badge">◫ footer</span>
+        <span class="tag-badge">⊟ sidebar</span>
+        <span class="tag-badge">▲ cta</span>
+        <span class="tag-badge">⊞ grid</span>
+        <span class="tag-badge">▣ card</span>
+        <span class="tag-badge">⊡ form</span>
+        <span class="tag-badge">◈ aside</span>
+        <span class="tag-badge">◉ banner</span>
+        <span class="tag-badge">⧠ modal</span>
+        <span class="tag-badge">≔ list</span>
+        <span class="tag-badge">⬡ media</span>
+      </div>
+      <div class="docs-preview h-grid h-grid-2 h-gap-3" style="margin-top:1rem;">
+        <wireframe wire="6" wire-name="Navigation Bar" wire-tag="nav" wire-height="xs"></wireframe>
+        <wireframe wire="7" wire-name="Call to Action" wire-tag="cta" wire-color="green" wire-height="xs"></wireframe>
+        <wireframe wire="8" wire-name="Contact Form" wire-tag="form" wire-color="orange" wire-height="xs"></wireframe>
+        <wireframe wire="9" wire-name="Page Footer" wire-tag="footer" wire-color="gray" wire-height="xs"></wireframe>
+      </div>
+    </div>
+
+    <!-- Label position -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Label Position</h2>
+      <p class="docs-section-desc"><code>wire-label</code> điều chỉnh vị trí name label: <code>tc</code> (mặc định), <code>tl</code>, <code>tr</code>, <code>bl</code>, <code>br</code>.</p>
+      <div class="docs-preview h-grid h-grid-2 h-gap-4">
+        <wireframe wire="10" wire-name="Top Center (tc)" wire-label="tc" wire-height="xs"></wireframe>
+        <wireframe wire="11" wire-name="Top Left (tl)" wire-label="tl" wire-height="xs"></wireframe>
+        <wireframe wire="12" wire-name="Top Right (tr)" wire-label="tr" wire-height="xs"></wireframe>
+        <wireframe wire="13" wire-name="Bottom Left (bl)" wire-label="bl" wire-height="xs"></wireframe>
+      </div>
+    </div>
+
+    <!-- Nesting -->
+    <div class="docs-section" id="nesting">
+      <h2 class="docs-section-title">Nesting</h2>
+      <p class="docs-section-desc">Lồng <code>&lt;wireframe&gt;</code> để mô tả layout phức tạp — border tự mỏng hơn và nhạt hơn khi nested.</p>
+      <div class="docs-preview">
+        <wireframe wire="p1" wire-name="Page Layout" wire-tag="section" wire-cols="2" wire-gap="md" wire-height="md">
+          <wireframe wire="p1a" wire-name="Left Sidebar" wire-tag="sidebar" wire-color="purple" wire-height="sm"></wireframe>
+          <wireframe wire="p1b" wire-name="Main Content" wire-tag="section" wire-color="blue" wire-height="sm">
+            <wireframe wire="p1b1" wire-name="Article Header" wire-tag="header" wire-color="green" wire-height="xs"></wireframe>
+          </wireframe>
+        </wireframe>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;wireframe wire="1" wire-name="Page Layout" wire-cols="2"&gt;
+  &lt;wireframe wire="1a" wire-name="Sidebar" wire-tag="sidebar" wire-color="purple"&gt;
+  &lt;/wireframe&gt;
+  &lt;wireframe wire="1b" wire-name="Main Content" wire-color="blue"&gt;
+    &lt;wireframe wire="1b1" wire-name="Header" wire-tag="header" wire-color="green"&gt;
+    &lt;/wireframe&gt;
+  &lt;/wireframe&gt;
+&lt;/wireframe&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Toggle mode -->
+    <div class="docs-section" id="toggle">
+      <h2 class="docs-section-title">Toggle Mode</h2>
+      <p class="docs-section-desc">
+        Thêm <code>data-h-wireframe-toggle</code> vào button để bật/tắt toàn bộ wireframe borders và labels.
+        Hữu ích khi muốn xem preview layout thực tế.
+      </p>
+      <div class="docs-preview" style="display:flex;flex-direction:column;gap:1rem;">
+        <button class="h-btn h-btn-outline h-btn-rounded" data-h-wireframe-toggle>⬛ Hide Wireframe</button>
+        <wireframe wire="t1" wire-name="Toggle Demo" wire-tag="section" wire-cols="2" wire-gap="md">
+          <div class="demo-card"><strong>Card 1</strong><p style="font-size:.85rem;color:var(--h-text-muted);margin-top:.5rem;">Nội dung thực tế sẽ hiện ra khi hide wireframe.</p></div>
+          <div class="demo-card"><strong>Card 2</strong><p style="font-size:.85rem;color:var(--h-text-muted);margin-top:.5rem;">Border và labels biến mất, layout vẫn giữ nguyên.</p></div>
+        </wireframe>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Toggle button --&gt;
+&lt;button data-h-wireframe-toggle&gt;Hide Wireframe&lt;/button&gt;
+
+&lt;!-- JS API --&gt;
+H.wireframe.toggle();   // bật/tắt
+H.wireframe.hide();     // ẩn tất cả
+H.wireframe.show();     // hiện tất cả</code></pre>
+      </div>
+    </div>
+
+    <!-- Highlight -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Highlight Section</h2>
+      <p class="docs-section-desc"><code>H.wireframe.highlight(id)</code> hoặc <code>data-h-wireframe-highlight</code> để zoom-focus vào một section.</p>
+      <div class="docs-preview" style="display:flex;gap:.75rem;flex-wrap:wrap;">
+        <button class="h-btn h-btn-sm h-btn-outline h-btn-rounded" data-h-wireframe-highlight="h1">Highlight #h1</button>
+        <button class="h-btn h-btn-sm h-btn-outline h-btn-rounded" data-h-wireframe-highlight="h2">Highlight #h2</button>
+        <button class="h-btn h-btn-sm h-btn-outline h-btn-rounded" data-h-wireframe-highlight="h3">Highlight #h3</button>
+      </div>
+      <div class="docs-preview h-grid h-grid-3 h-gap-3">
+        <wireframe wire="h1" wire-name="Section A" wire-color="pink" wire-height="xs"></wireframe>
+        <wireframe wire="h2" wire-name="Section B" wire-color="blue" wire-height="xs"></wireframe>
+        <wireframe wire="h3" wire-name="Section C" wire-color="green" wire-height="xs"></wireframe>
+      </div>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;button data-h-wireframe-highlight="hero"&gt;Jump to Hero&lt;/button&gt;
+
+&lt;!-- JS --&gt;
+H.wireframe.highlight('hero');  // scroll + glow 2s</code></pre>
+      </div>
+    </div>
+
+    <!-- JS API -->
+    <div class="docs-section" id="jsapi">
+      <h2 class="docs-section-title">JS API</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>// Render thủ công (tự động chạy khi H.init())
+H.wireframe.render();
+H.wireframe.render(container);  // chỉ trong 1 container
+
+// Toggle borders/labels
+H.wireframe.toggle();   // bật/tắt, trả về true nếu visible
+H.wireframe.show();     // hiện
+H.wireframe.hide();     // ẩn
+
+// Highlight & scroll
+H.wireframe.highlight('hero');   // glow 2s rồi tắt
+
+// List tất cả sections
+var sections = H.wireframe.list();
+// [{id, name, tag, cols, height, color, el}, ...]
+console.log(sections);
+
+// Attributes trigger
+// data-h-wireframe-toggle     → toggle
+// data-h-wireframe-highlight="id" → highlight</code></pre>
+      </div>
+    </div>
+
+    <!-- Full example -->
+    <div class="docs-section" id="examples">
+      <h2 class="docs-section-title">Full Page Examples</h2>
+      <p class="docs-section-desc">Wireframe đầy đủ cho một Landing Page điển hình.</p>
+
+      <div class="docs-preview" style="display:flex;flex-direction:column;gap:1.25rem;">
+        <wireframe wire="1" wire-name="Navbar" wire-tag="nav" wire-height="xs" wire-color="gray" wire-note="Logo trái — Links giữa — CTA phải"></wireframe>
+        <wireframe wire="2" wire-name="Hero Section" wire-tag="hero" wire-height="md" wire-align="center" wire-color="pink" wire-note="H1 lớn + subtitle + 2 buttons + hero image"></wireframe>
+        <wireframe wire="3" wire-name="Social Proof" wire-tag="banner" wire-height="xs" wire-color="orange" wire-note="Logos của khách hàng"></wireframe>
+        <wireframe wire="4" wire-name="Features" wire-tag="grid" wire-cols="3" wire-color="blue" wire-gap="md" wire-note="6 feature cards">
+          <div class="demo-card"><p style="font-size:.75rem;color:var(--h-text-muted);">Feature card</p></div>
+          <div class="demo-card"><p style="font-size:.75rem;color:var(--h-text-muted);">Feature card</p></div>
+          <div class="demo-card"><p style="font-size:.75rem;color:var(--h-text-muted);">Feature card</p></div>
+        </wireframe>
+        <wireframe wire="5" wire-name="Pricing" wire-tag="section" wire-cols="3" wire-color="purple" wire-gap="md" wire-note="3 tier pricing">
+          <div class="demo-card"><p style="font-size:.75rem;color:var(--h-text-muted);">Starter plan</p></div>
+          <div class="demo-card" style="border:2px solid var(--h-pink-400);"><p style="font-size:.75rem;color:var(--h-pink-600);font-weight:600;">Pro plan ★</p></div>
+          <div class="demo-card"><p style="font-size:.75rem;color:var(--h-text-muted);">Enterprise plan</p></div>
+        </wireframe>
+        <wireframe wire="6" wire-name="CTA Banner" wire-tag="cta" wire-height="sm" wire-align="center" wire-color="green" wire-note="Big text + email input + button"></wireframe>
+        <wireframe wire="7" wire-name="Footer" wire-tag="footer" wire-height="sm" wire-cols="4" wire-color="gray" wire-note="Links, social, copyright">
+          <div class="demo-card"><p style="font-size:.7rem;color:var(--h-text-muted);">Brand</p></div>
+          <div class="demo-card"><p style="font-size:.7rem;color:var(--h-text-muted);">Links</p></div>
+          <div class="demo-card"><p style="font-size:.7rem;color:var(--h-text-muted);">Socials</p></div>
+          <div class="demo-card"><p style="font-size:.7rem;color:var(--h-text-muted);">Newsletter</p></div>
+        </wireframe>
+      </div>
+
+      <div class="h-code-block" style="margin-top:1.5rem;">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Landing page wireframe --&gt;
+&lt;wireframe wire="1" wire-name="Navbar"        wire-tag="nav"     wire-color="gray"   wire-height="xs"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="2" wire-name="Hero Section"  wire-tag="hero"    wire-color="pink"   wire-height="md" wire-align="center"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="3" wire-name="Social Proof"  wire-tag="banner"  wire-color="orange" wire-height="xs"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="4" wire-name="Features"      wire-tag="grid"    wire-color="blue"   wire-cols="3"&gt;
+  &lt;div&gt;...&lt;/div&gt;
+  &lt;div&gt;...&lt;/div&gt;
+  &lt;div&gt;...&lt;/div&gt;
+&lt;/wireframe&gt;
+&lt;wireframe wire="5" wire-name="Pricing"       wire-tag="section" wire-color="purple" wire-cols="3"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="6" wire-name="CTA Banner"    wire-tag="cta"     wire-color="green"  wire-height="sm"&gt;&lt;/wireframe&gt;
+&lt;wireframe wire="7" wire-name="Footer"        wire-tag="footer"  wire-color="gray"   wire-cols="4"&gt;&lt;/wireframe&gt;</code></pre>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>
