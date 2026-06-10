@@ -362,15 +362,82 @@
     }
   };
 
+  /* ── Navbar mobile hamburger ───────────────────────────── */
+  H.navbar = {
+    init: function () {
+      var toggleBtn = document.querySelector('[data-h-navbar-toggle]');
+      var mobileNav = document.querySelector('.h-mobile-nav');
+      if (!toggleBtn || !mobileNav) return;
+
+      function openNav() {
+        mobileNav.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeNav() {
+        mobileNav.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        mobileNav.classList.contains('open') ? closeNav() : openNav();
+      });
+
+      // Close on any link click inside mobile nav
+      mobileNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeNav);
+      });
+
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (mobileNav.classList.contains('open') &&
+            !mobileNav.contains(e.target) &&
+            !toggleBtn.contains(e.target)) {
+          closeNav();
+        }
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeNav();
+      });
+    }
+  };
+
   /* ── Sidebar mobile toggle ─────────────────────────────── */
   H.sidebar = {
+    open: function () {
+      var sidebar = document.querySelector('.h-sidebar');
+      var overlay = document.querySelector('.h-sidebar-overlay');
+      if (sidebar) sidebar.classList.add('open');
+      if (overlay) overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    },
+    close: function () {
+      var sidebar = document.querySelector('.h-sidebar');
+      var overlay = document.querySelector('.h-sidebar-overlay');
+      if (sidebar) sidebar.classList.remove('open');
+      if (overlay) overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    },
     init: function () {
       document.querySelectorAll('[data-h-sidebar-toggle]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = document.querySelector('.h-sidebar');
-          if (target) target.classList.toggle('open');
-        });
+        btn.addEventListener('click', H.sidebar.open);
       });
+      document.querySelectorAll('[data-h-sidebar-close]').forEach(function (el) {
+        el.addEventListener('click', H.sidebar.close);
+      });
+      // Close sidebar when clicking a nav link (on mobile)
+      var sidebar = document.querySelector('.h-sidebar');
+      if (sidebar) {
+        sidebar.querySelectorAll('.h-sidebar-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (window.innerWidth <= 768) H.sidebar.close();
+          });
+        });
+      }
     }
   };
 
@@ -422,6 +489,7 @@
   /* ── Init all ──────────────────────────────────────────── */
   H.init = function () {
     H.theme.init();
+    H.navbar.init();
     H.modal.init();
     H.tabs.init();
     H.accordion.init();

@@ -19,8 +19,22 @@
   </ul>
   <div class="h-navbar-actions">
     <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-sm h-btn-rounded h-hidden-mobile">Get Started →</a>
+    <button class="h-navbar-toggle" data-h-navbar-toggle aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </div>
 </nav>
+<div class="h-mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a class="h-mobile-nav-link" href="getting-started.html">📚 Docs</a>
+  <a class="h-mobile-nav-link" href="colors.html">🎨 Colors</a>
+  <a class="h-mobile-nav-link active" href="buttons.html">🧩 Components</a>
+  <a class="h-mobile-nav-link" href="utilities.html">🔧 Utilities</a>
+  <hr class="h-mobile-nav-divider" />
+  <div class="h-mobile-nav-actions">
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-full h-btn-rounded">Get Started →</a>
+  </div>
+</div>
 
 <div class="docs-layout">
   <aside class="h-sidebar">
@@ -49,8 +63,13 @@
       </ul>
     </div>
   </aside>
+  <div class="h-sidebar-overlay" data-h-sidebar-close></div>
 
   <main class="docs-content">
+    <button class="h-sidebar-mobile-btn" data-h-sidebar-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Docs Navigation
+    </button>
     <ul class="h-breadcrumb" style="margin-bottom:24px;">
       <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
       <li class="h-breadcrumb-item">Components</li>
