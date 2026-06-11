@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network — HFramework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../h.css" />
+  <style>
+    .attr-table { width:100%;border-collapse:collapse; }
+    .attr-table th,.attr-table td { text-align:left;padding:10px 14px;border-bottom:1px solid var(--h-gray-200);font-size:.875rem; }
+    .attr-table th { background:var(--h-bg-secondary);font-weight:600;color:var(--h-text);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em; }
+    .attr-table td code { font-size:.8rem; }
+    .attr-table tr:last-child td { border-bottom:none; }
+    [data-theme="dark"] .attr-table th { background:rgba(255,255,255,.04); }
+    [data-theme="dark"] .attr-table td { border-color:var(--h-gray-700); }
+    .compare-row { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }
+    @media(max-width:640px){.compare-row{grid-template-columns:1fr;}}
+    .compare-label { font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--h-text-muted);margin-bottom:.5rem; }
+    .flow-arrow { text-align:center;padding:.5rem 0;color:var(--h-pink-500);font-size:1.25rem; }
+    .state-chip { display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;margin:2px; }
+    .state-loading { background:rgba(59,130,246,.1);color:#2563EB;border:1px solid #BFDBFE; }
+    .state-success { background:rgba(16,185,129,.1);color:#059669;border:1px solid #A7F3D0; }
+    .state-error   { background:rgba(239,68,68,.1);color:#DC2626;border:1px solid #FECACA; }
+    .api-method { display:inline-block;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:700;font-family:'Fira Code',monospace;margin-right:4px; }
+    .m-get  { background:#DCFCE7;color:#166534; }
+    .m-post { background:#FEF9C3;color:#854D0E; }
+    .m-put  { background:#FEF3C7;color:#92400E; }
+    .m-del  { background:#FEE2E2;color:#991B1B; }
+    [data-theme="dark"] .m-get  { background:rgba(22,163,74,.15);color:#4ADE80; }
+    [data-theme="dark"] .m-post { background:rgba(234,179,8,.15);color:#FDE047; }
+    [data-theme="dark"] .m-put  { background:rgba(245,158,11,.15);color:#FCD34D; }
+    [data-theme="dark"] .m-del  { background:rgba(239,68,68,.15);color:#F87171; }
+
+    /* Live demo styles */
+    .user-card { display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--h-gray-200);border-radius:var(--h-radius-lg);margin-bottom:.5rem;transition:all .2s; }
+    .user-card:hover { border-color:var(--h-pink-300);transform:translateX(2px); }
+    .user-avatar { width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--h-pink-400),var(--h-pink-600));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem;flex-shrink:0; }
+    .user-info strong { display:block;font-size:.875rem; }
+    .user-info span { font-size:.75rem;color:var(--h-text-muted); }
+    [data-theme="dark"] .user-card { border-color:var(--h-gray-700); }
+    [data-theme="dark"] .user-card:hover { border-color:var(--h-pink-600); }
+    .post-item { padding:.75rem;border-left:3px solid var(--h-pink-300);background:var(--h-bg-secondary);border-radius:0 var(--h-radius-md) var(--h-radius-md) 0;margin-bottom:.5rem; }
+    [data-theme="dark"] .post-item { background:rgba(255,255,255,.04); }
+  </style>
+</head>
+<body>
+<nav class="h-navbar">
+  <a class="h-navbar-brand" href="../index.html"><span style="background:linear-gradient(135deg,var(--h-pink-500),var(--h-pink-700));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">H</span>Framework</a>
+  <ul class="h-navbar-nav">
+    <li><a class="h-nav-link" href="getting-started.html">Docs</a></li>
+    <li><a class="h-nav-link" href="components.html">Components</a></li>
+    <li><a class="h-nav-link" href="utilities.html">Utilities</a></li>
+  </ul>
+  <div class="h-navbar-actions">
+    <button class="h-btn h-btn-ghost h-btn-icon" data-h-theme-toggle><span data-h-theme-icon>🌙</span></button>
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-sm h-btn-rounded h-hidden-mobile">Get Started →</a>
+    <button class="h-navbar-toggle" data-h-navbar-toggle aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="h-mobile-nav" role="navigation">
+  <a class="h-mobile-nav-link" href="getting-started.html">📚 Docs</a>
+  <a class="h-mobile-nav-link" href="colors.html">🎨 Colors</a>
+  <a class="h-mobile-nav-link" href="components.html">🧩 Components</a>
+  <a class="h-mobile-nav-link" href="utilities.html">🔧 Utilities</a>
+  <hr class="h-mobile-nav-divider" />
+  <div class="h-mobile-nav-actions">
+    <a href="getting-started.html" class="h-btn h-btn-primary h-btn-full h-btn-rounded">Get Started →</a>
+  </div>
+</div>
+
+<div class="docs-layout">
+  <aside class="h-sidebar">
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">✦ Special</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="wireframe.html">⬜ Wireframe</a></li>
+        <li><a class="h-sidebar-link active" href="network.html">⚡ Network</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Getting Started</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="getting-started.html">Introduction</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Foundation</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="colors.html">Colors</a></li>
+        <li><a class="h-sidebar-link" href="typography.html">Typography</a></li>
+        <li><a class="h-sidebar-link" href="grid.html">Grid</a></li>
+        <li><a class="h-sidebar-link" href="utilities.html">Utilities</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">Components</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="buttons.html">Buttons</a></li>
+        <li><a class="h-sidebar-link" href="cards.html">Cards</a></li>
+        <li><a class="h-sidebar-link" href="forms.html">Forms</a></li>
+        <li><a class="h-sidebar-link" href="components.html">All Components</a></li>
+      </ul>
+    </div>
+    <div class="h-sidebar-section">
+      <div class="h-sidebar-label">On this page</div>
+      <ul class="h-sidebar-nav">
+        <li><a class="h-sidebar-link" href="#overview">Overview</a></li>
+        <li><a class="h-sidebar-link" href="#quickstart">Quick Start</a></li>
+        <li><a class="h-sidebar-link" href="#attributes">Attributes</a></li>
+        <li><a class="h-sidebar-link" href="#template">Template &lt;for&gt;</a></li>
+        <li><a class="h-sidebar-link" href="#states">Loading States</a></li>
+        <li><a class="h-sidebar-link" href="#crud">CRUD Methods</a></li>
+        <li><a class="h-sidebar-link" href="#formbind">Form Binding</a></li>
+        <li><a class="h-sidebar-link" href="#polling">Polling</a></li>
+        <li><a class="h-sidebar-link" href="#realtime">Realtime</a></li>
+        <li><a class="h-sidebar-link" href="#cache">Cache & Retry</a></li>
+        <li><a class="h-sidebar-link" href="#deps">Dependencies</a></li>
+        <li><a class="h-sidebar-link" href="#store">Store</a></li>
+        <li><a class="h-sidebar-link" href="#variants">Query/Mutation</a></li>
+        <li><a class="h-sidebar-link" href="#jsapi">JS API</a></li>
+        <li><a class="h-sidebar-link" href="#live">Live Demo</a></li>
+      </ul>
+    </div>
+  </aside>
+  <div class="h-sidebar-overlay" data-h-sidebar-close></div>
+
+  <main class="docs-content">
+    <button class="h-sidebar-mobile-btn" data-h-sidebar-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Docs Navigation
+    </button>
+    <ul class="h-breadcrumb" style="margin-bottom:24px;">
+      <li class="h-breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="h-breadcrumb-item active">Network</li>
+    </ul>
+
+    <!-- Header -->
+    <div class="docs-section" id="overview">
+      <span class="h-badge h-badge-primary" style="margin-bottom:12px;display:inline-block;">✦ Special Feature</span>
+      <h1 style="font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:12px;">&lt;network&gt;</h1>
+      <p class="h-lead">
+        Data Layer declarative — biến việc gọi API thành <strong>HTML thuần túy</strong>.
+        Không cần viết <code>fetch()</code> thủ công. Framework tự xử lý
+        request, loading state, error, cache, retry, form binding, polling, WebSocket, SSE.
+      </p>
+
+      <div class="compare-row" style="margin-top:1.5rem;">
+        <div>
+          <p class="compare-label">❌ Trước — JavaScript thủ công</p>
+          <div class="h-code-block" style="margin:0;">
+            <pre><code>let loading = true;
+let error = null;
+fetch('/api/users')
+  .then(r => r.json())
+  .then(data => {
+    loading = false;
+    renderUsers(data);
+  })
+  .catch(err => {
+    error = err.message;
+    loading = false;
+  });</code></pre>
+          </div>
+        </div>
+        <div>
+          <p class="compare-label">✅ Sau — HFramework declarative</p>
+          <div class="h-code-block" style="margin:0;">
+            <pre><code>&lt;network id="users"
+  src="/api/users"&gt;
+&lt;/network&gt;
+
+&lt;for data="#users"&gt;
+  &lt;div&gt;{{name}}&lt;/div&gt;
+&lt;/for&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start -->
+    <div class="docs-section" id="quickstart">
+      <h2 class="docs-section-title">Quick Start</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- 1. Khai báo data source --&gt;
+&lt;network id="posts" src="/api/posts"&gt;&lt;/network&gt;
+
+&lt;!-- 2. Render với template --&gt;
+&lt;ul&gt;
+  &lt;for data="#posts"&gt;
+    &lt;li&gt;{{title}}&lt;/li&gt;
+  &lt;/for&gt;
+&lt;/ul&gt;</code></pre>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="h-code-block">
+        <pre><code>&lt;!-- API trả về: [{"title":"Hello"},{"title":"World"}] --&gt;
+
+&lt;!-- HFramework tự render: --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Hello&lt;/li&gt;
+  &lt;li&gt;World&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Attributes -->
+    <div class="docs-section" id="attributes">
+      <h2 class="docs-section-title">Attributes</h2>
+      <div style="overflow-x:auto;border-radius:var(--h-radius-xl);border:1px solid var(--h-gray-200);">
+        <table class="attr-table">
+          <thead><tr><th>Attribute</th><th>Values</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>string</td><td>Unique ID để reference: <code>&lt;for data="#id"&gt;</code>, <code>H.Store.id</code></td></tr>
+            <tr><td><code>src</code></td><td>URL string</td><td>Endpoint. Hỗ trợ interpolation: <code>/api/orders?user={{#user.id}}</code></td></tr>
+            <tr><td><code>method</code></td><td><code>GET</code> <code>POST</code> <code>PUT</code> <code>PATCH</code> <code>DELETE</code></td><td>HTTP method (mặc định <code>GET</code>)</td></tr>
+            <tr><td><code>body</code></td><td>JSON string</td><td>Request body cho POST/PUT/PATCH</td></tr>
+            <tr><td><code>headers</code></td><td>JSON object string</td><td>Custom HTTP headers: <code>headers='{"Authorization":"Bearer ..."}'</code></td></tr>
+            <tr><td><code>type</code></td><td><code>http</code> <code>websocket</code> <code>sse</code></td><td>Connection type (mặc định <code>http</code>)</td></tr>
+            <tr><td><code>auto</code></td><td><code>true</code> <code>false</code></td><td>Tự fetch khi load (mặc định <code>true</code> cho GET)</td></tr>
+            <tr><td><code>interval</code></td><td>ms (e.g. <code>5000</code>)</td><td>Polling — fetch lại mỗi N milliseconds</td></tr>
+            <tr><td><code>cache</code></td><td><code>true</code> <code>5m</code> <code>1h</code> <code>30s</code></td><td>Cache response. Mặc định 5 phút nếu dùng <code>cache</code> không có value</td></tr>
+            <tr><td><code>retry</code></td><td>number</td><td>Số lần retry khi lỗi (exponential backoff)</td></tr>
+            <tr><td><code>on-success</code></td><td>event name</td><td>CustomEvent dispatch khi thành công</td></tr>
+            <tr><td><code>on-error</code></td><td>event name</td><td>CustomEvent dispatch khi lỗi</td></tr>
+            <tr><td><code>store</code></td><td>boolean</td><td>Publish state vào <code>H.Store.id</code></td></tr>
+            <tr><td><code>network</code></td><td>string</td><td>Alias cho <code>id</code> (quản lý section)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Template <for> -->
+    <div class="docs-section" id="template">
+      <h2 class="docs-section-title">Template — &lt;for&gt;</h2>
+      <p class="docs-section-desc">
+        <code>&lt;for data="#id"&gt;</code> tự render template khi data thay đổi.
+        Dùng <code>{{field}}</code> để bind giá trị. <code>&lt;for&gt;</code> có <code>display:contents</code>
+        nên transparent — children render thẳng vào DOM.
+      </p>
+
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Cơ bản: {{field}} bind trực tiếp --&gt;
+&lt;for data="#users"&gt;
+  &lt;div class="user-card"&gt;{{name}} — {{email}}&lt;/div&gt;
+&lt;/for&gt;
+
+&lt;!-- Nested path: data.items --&gt;
+&lt;for data="#api.data.items"&gt;
+  &lt;li&gt;{{title}}&lt;/li&gt;
+&lt;/for&gt;
+
+&lt;!-- item="" — đặt tên biến khi cần phân biệt --&gt;
+&lt;for data="#products" item="p"&gt;
+  &lt;div&gt;{{p.name}} — ${{p.price}}&lt;/div&gt;
+&lt;/for&gt;
+
+&lt;!-- Nested objects --&gt;
+&lt;for data="#orders"&gt;
+  &lt;div&gt;
+    Order #{{id}} — {{user.name}} — {{status}}
+  &lt;/div&gt;
+&lt;/for&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Loading States -->
+    <div class="docs-section" id="states">
+      <h2 class="docs-section-title">Loading / Error / Empty States</h2>
+      <p class="docs-section-desc">
+        Đặt <code>&lt;loading&gt;</code>, <code>&lt;error&gt;</code>, <code>&lt;empty&gt;</code>
+        bên trong <code>&lt;network&gt;</code> như templates.
+        <code>&lt;for&gt;</code> tự hiện đúng state.
+      </p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;network id="posts" src="/api/posts"&gt;
+
+  &lt;loading&gt;
+    &lt;div style="display:flex;align-items:center;gap:.5rem;"&gt;
+      &lt;spinner&gt;&lt;/spinner&gt; Đang tải bài viết...
+    &lt;/div&gt;
+  &lt;/loading&gt;
+
+  &lt;error&gt;
+    &lt;div class="h-alert h-alert-danger"&gt;
+      ⚠ Lỗi: {{error}}
+    &lt;/div&gt;
+  &lt;/error&gt;
+
+  &lt;empty&gt;
+    &lt;p style="text-align:center;color:var(--h-text-muted);"&gt;
+      Chưa có bài viết nào.
+    &lt;/p&gt;
+  &lt;/empty&gt;
+
+  &lt;success&gt;
+    &lt;!-- Flash 3s khi thành công (optional) --&gt;
+    &lt;div class="h-alert h-alert-success"&gt;✓ Đã tải xong!&lt;/div&gt;
+  &lt;/success&gt;
+
+&lt;/network&gt;
+
+&lt;for data="#posts"&gt;
+  &lt;div&gt;{{title}}&lt;/div&gt;
+&lt;/for&gt;</code></pre>
+      </div>
+
+      <p class="docs-section-desc" style="margin-top:1rem;">States tự động:</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;">
+        <span class="state-chip state-loading"><spinner size="sm"></spinner> loading</span>
+        <span class="state-chip state-success">✓ success</span>
+        <span class="state-chip state-error">⚠ error</span>
+        <span class="state-chip" style="background:var(--h-bg-tertiary);border:1px solid var(--h-gray-200);color:var(--h-text-muted);">○ empty</span>
+      </div>
+    </div>
+
+    <!-- CRUD -->
+    <div class="docs-section" id="crud">
+      <h2 class="docs-section-title">CRUD Methods</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- GET (auto fetch) --&gt;
+&lt;network id="posts" src="/api/posts"&gt;&lt;/network&gt;
+
+&lt;!-- POST (auto=false, gọi H.network.fetch("createPost")) --&gt;
+&lt;network-mutation id="createPost"
+  src="/api/posts"
+  method="POST"
+  body='{"title":"Hello","content":"..."}'&gt;
+&lt;/network-mutation&gt;
+
+&lt;!-- PUT --&gt;
+&lt;network-mutation id="updatePost"
+  src="/api/posts/{{id}}"
+  method="PUT"&gt;
+&lt;/network-mutation&gt;
+
+&lt;!-- DELETE --&gt;
+&lt;network-mutation id="deletePost"
+  src="/api/posts/1"
+  method="DELETE"&gt;
+&lt;/network-mutation&gt;
+
+&lt;!-- Trigger thủ công --&gt;
+&lt;button data-h-net-fetch="createPost"&gt;Tạo bài viết&lt;/button&gt;
+
+&lt;!-- Hoặc JS --&gt;
+&lt;script&gt;
+  H.network.fetch('createPost');
+  H.network.submit('updatePost', {title: 'Updated'});
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Form Binding -->
+    <div class="docs-section" id="formbind">
+      <h2 class="docs-section-title">Form Binding</h2>
+      <p class="docs-section-desc">
+        Thêm <code>bind="#networkId"</code> vào <code>&lt;form&gt;</code>.
+        Khi submit, form data tự serialize thành JSON và gửi đến network element.
+      </p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Network mutation (auto=false) --&gt;
+&lt;network-mutation
+  id="createUser"
+  src="/api/users"
+  method="POST"
+  on-success="userCreated"&gt;
+&lt;/network-mutation&gt;
+
+&lt;!-- Form tự bind --&gt;
+&lt;form bind="#createUser" class="h-form"&gt;
+  &lt;div class="h-form-group"&gt;
+    &lt;label class="h-label"&gt;Tên&lt;/label&gt;
+    &lt;input class="h-input" name="name" placeholder="Nguyễn Văn A" /&gt;
+  &lt;/div&gt;
+  &lt;div class="h-form-group"&gt;
+    &lt;label class="h-label"&gt;Email&lt;/label&gt;
+    &lt;input class="h-input" type="email" name="email" placeholder="email@example.com" /&gt;
+  &lt;/div&gt;
+  &lt;button class="h-btn h-btn-primary h-btn-rounded" type="submit"&gt;
+    Tạo tài khoản →
+  &lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Lắng nghe event --&gt;
+&lt;script&gt;
+document.addEventListener('userCreated', function(e) {
+  console.log('New user:', e.detail.data);
+  H.toast.success('Tạo tài khoản thành công!');
+});
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Polling -->
+    <div class="docs-section" id="polling">
+      <h2 class="docs-section-title">Polling</h2>
+      <p class="docs-section-desc">Tự động fetch lại theo chu kỳ. Dùng cho dashboard, live status, ticker.</p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Polling mỗi 5 giây --&gt;
+&lt;network
+  id="status"
+  src="/api/system/status"
+  interval="5000"&gt;
+&lt;/network&gt;
+
+&lt;for data="#status"&gt;
+  &lt;div class="h-badge {{statusClass}}"&gt;{{message}}&lt;/div&gt;
+&lt;/for&gt;
+
+&lt;!-- Dừng polling --&gt;
+&lt;script&gt;
+  H.network.cancel('status');
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Realtime -->
+    <div class="docs-section" id="realtime">
+      <h2 class="docs-section-title">Realtime — WebSocket &amp; SSE</h2>
+      <div class="compare-row">
+        <div>
+          <p class="compare-label" style="color:#8B5CF6;">WebSocket — 2 chiều</p>
+          <div class="h-code-block" style="margin:0;">
+            <pre><code>&lt;network-subscription
+  id="chat"
+  type="websocket"
+  src="wss://api.example.com/ws"
+  on-success="newMessage"&gt;
+&lt;/network-subscription&gt;
+
+&lt;for data="#chat"&gt;
+  &lt;div class="message"&gt;
+    &lt;strong&gt;{{user}}&lt;/strong&gt;
+    {{text}}
+  &lt;/div&gt;
+&lt;/for&gt;</code></pre>
+          </div>
+        </div>
+        <div>
+          <p class="compare-label" style="color:#059669;">SSE — 1 chiều (server push)</p>
+          <div class="h-code-block" style="margin:0;">
+            <pre><code>&lt;network-subscription
+  id="feed"
+  type="sse"
+  src="/api/events"&gt;
+&lt;/network-subscription&gt;
+
+&lt;!-- Auto-reconnect khi mất kết nối --&gt;
+&lt;for data="#feed.items"&gt;
+  &lt;div class="feed-item"&gt;
+    {{title}}
+  &lt;/div&gt;
+&lt;/for&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cache & Retry -->
+    <div class="docs-section" id="cache">
+      <h2 class="docs-section-title">Cache &amp; Retry</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Cache mặc định 5 phút --&gt;
+&lt;network src="/api/products" cache&gt;&lt;/network&gt;
+
+&lt;!-- Cache 30 giây --&gt;
+&lt;network src="/api/stock" cache="30s" interval="30000"&gt;&lt;/network&gt;
+
+&lt;!-- Cache 1 giờ --&gt;
+&lt;network src="/api/config" cache="1h"&gt;&lt;/network&gt;
+
+&lt;!-- Retry 3 lần (exponential backoff: 1s, 2s, 3s) --&gt;
+&lt;network src="/api/data" retry="3"&gt;&lt;/network&gt;
+
+&lt;!-- Cache + retry kết hợp --&gt;
+&lt;network
+  id="critical"
+  src="/api/critical-data"
+  cache="10m"
+  retry="5"&gt;
+&lt;/network&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Dependencies -->
+    <div class="docs-section" id="deps">
+      <h2 class="docs-section-title">Dependencies — Request Chain</h2>
+      <p class="docs-section-desc">
+        Dùng <code>{{#networkId.path}}</code> trong <code>src</code>.
+        Request thứ hai tự chờ request thứ nhất hoàn thành.
+      </p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Bước 1: lấy user --&gt;
+&lt;network id="user" src="/api/me"&gt;&lt;/network&gt;
+
+&lt;!-- Bước 2: dùng user.id từ bước 1 --&gt;
+&lt;network
+  id="orders"
+  src="/api/orders?userId={{#user.id}}"&gt;
+&lt;/network&gt;
+
+&lt;!-- Bước 3: lấy chi tiết order đầu tiên --&gt;
+&lt;network
+  id="orderDetail"
+  src="/api/orders/{{#orders.0.id}}/items"&gt;
+&lt;/network&gt;
+
+&lt;!-- Render chain --&gt;
+&lt;for data="#user"&gt;
+  &lt;h2&gt;Xin chào, {{name}}!&lt;/h2&gt;
+&lt;/for&gt;
+
+&lt;for data="#orders"&gt;
+  &lt;div&gt;Order #{{id}} — {{total}}&lt;/div&gt;
+&lt;/for&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Store -->
+    <div class="docs-section" id="store">
+      <h2 class="docs-section-title">Store — State Management</h2>
+      <p class="docs-section-desc">
+        Tất cả network state tự động sync vào <code>H.Store</code>.
+        Dùng trong JS để đọc data, loading state, error.
+      </p>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;network id="products" src="/api/products"&gt;&lt;/network&gt;
+
+&lt;script&gt;
+// Sau khi fetch xong:
+H.Store.products.data     // [{id:1,name:"..."}, ...]
+H.Store.products.loading  // false
+H.Store.products.error    // null
+
+// Hoặc qua API:
+H.network.state('products')
+// {data: [...], loading: false, error: null}
+
+// Manually refetch
+H.network.fetch('products');
+
+// Cancel polling
+H.network.cancel('products');
+
+// Refresh templates
+H.network.refresh('products');
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- network-query / mutation / subscription -->
+    <div class="docs-section" id="variants">
+      <h2 class="docs-section-title">Semantic Variants</h2>
+      <p class="docs-section-desc">
+        3 tag variants thể hiện intent rõ ràng — giống triết lý React Query / TanStack Query
+        nhưng declarative trong HTML.
+      </p>
+      <div style="overflow-x:auto;border-radius:var(--h-radius-xl);border:1px solid var(--h-gray-200);">
+        <table class="attr-table">
+          <thead><tr><th>Tag</th><th>Mục đích</th><th>Default method</th><th>Auto fetch</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;network&gt;</code></td>
+              <td>Generic — mọi use case</td>
+              <td><span class="api-method m-get">GET</span></td>
+              <td>✅ true</td>
+            </tr>
+            <tr>
+              <td><code>&lt;network-query&gt;</code></td>
+              <td>Đọc dữ liệu (read-only)</td>
+              <td><span class="api-method m-get">GET</span></td>
+              <td>✅ true</td>
+            </tr>
+            <tr>
+              <td><code>&lt;network-mutation&gt;</code></td>
+              <td>Ghi dữ liệu (write)</td>
+              <td><span class="api-method m-post">POST</span></td>
+              <td>❌ false</td>
+            </tr>
+            <tr>
+              <td><code>&lt;network-subscription&gt;</code></td>
+              <td>Realtime stream</td>
+              <td>—</td>
+              <td>✅ SSE/WS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="h-code-block" style="margin-top:1rem;">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;!-- Query: read --&gt;
+&lt;network-query id="users" src="/api/users"&gt;&lt;/network-query&gt;
+
+&lt;!-- Mutation: write (triggered manually) --&gt;
+&lt;network-mutation
+  id="createPost"
+  src="/api/posts"
+  method="POST"
+  on-success="postCreated"&gt;
+&lt;/network-mutation&gt;
+
+&lt;!-- Subscription: realtime --&gt;
+&lt;network-subscription
+  id="liveChat"
+  type="websocket"
+  src="wss://chat.example.com/ws"&gt;
+&lt;/network-subscription&gt;
+
+&lt;!-- Data Provider pattern --&gt;
+&lt;data source="#users"&gt;
+  &lt;for data="#users"&gt;
+    &lt;div&gt;{{name}}&lt;/div&gt;
+  &lt;/for&gt;
+&lt;/data&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Events -->
+    <div class="docs-section">
+      <h2 class="docs-section-title">Event System</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>&lt;network
+  src="/api/users"
+  on-success="usersLoaded"
+  on-error="usersFailed"&gt;
+&lt;/network&gt;
+
+&lt;script&gt;
+document.addEventListener('usersLoaded', function(e) {
+  console.log('Data:', e.detail.data);
+  console.log('Network ID:', e.detail.id);
+  H.toast.success('Đã tải ' + e.detail.data.length + ' users');
+});
+
+document.addEventListener('usersFailed', function(e) {
+  console.error('Error:', e.detail.error);
+  H.toast.error('Lỗi: ' + e.detail.error.message);
+});
+&lt;/script&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- JS API -->
+    <div class="docs-section" id="jsapi">
+      <h2 class="docs-section-title">JS API</h2>
+      <div class="h-code-block">
+        <button class="h-code-copy">Copy</button>
+        <pre><code>// Fetch (trigger GET)
+H.network.fetch('networkId')       // → Promise&lt;data&gt;
+
+// Submit (trigger POST/PUT/DELETE với body)
+H.network.submit('networkId', { key: 'value' })  // → Promise&lt;data&gt;
+
+// Đọc state
+H.network.state('networkId')
+// → { data: any, loading: boolean, error: string|null }
+
+// Hủy polling / đóng WebSocket / SSE
+H.network.cancel('networkId')
+
+// Refresh templates thủ công
+H.network.refresh('networkId')
+
+// Debug mode — hiện network elements như badge
+H.network.debug(true)    // bật
+H.network.debug(false)   // tắt
+
+// Render thủ công (nếu add dynamic elements)
+H.network.render(container?)
+
+// H.Store — live state
+H.Store.networkId.data
+H.Store.networkId.loading
+H.Store.networkId.error
+
+// data-attribute trigger (HTML)
+// &lt;button data-h-net-fetch="networkId"&gt;Refresh&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+
+    <!-- Live Demo -->
+    <div class="docs-section" id="live">
+      <h2 class="docs-section-title">Live Demo</h2>
+      <p class="docs-section-desc">Demo thực với <a href="https://jsonplaceholder.typicode.com" target="_blank">JSONPlaceholder</a> API.</p>
+
+      <!-- Network declarations (invisible) -->
+      <network id="demoUsers"
+        src="https://jsonplaceholder.typicode.com/users"
+        cache="5m">
+        <loading>
+          <div class="h-net-loading">
+            <spinner></spinner>&nbsp;Đang tải users...
+          </div>
+        </loading>
+        <error>
+          <div class="h-net-error">⚠ Không thể tải dữ liệu: {{error}}</div>
+        </error>
+      </network>
+
+      <network id="demoPosts"
+        src="https://jsonplaceholder.typicode.com/posts?_limit=5"
+        cache="5m">
+        <loading>
+          <div class="h-net-loading"><spinner></spinner>&nbsp;Đang tải posts...</div>
+        </loading>
+        <error><div class="h-net-error">⚠ {{error}}</div></error>
+      </network>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
+            <h4 style="margin:0;font-size:.9rem;font-weight:700;">Users</h4>
+            <button class="h-btn h-btn-sm h-btn-outline h-btn-rounded" data-h-net-fetch="demoUsers">⟳ Refresh</button>
+          </div>
+          <for data="#demoUsers">
+            <div class="user-card">
+              <div class="user-avatar">{{name}}</div>
+              <div class="user-info">
+                <strong>{{name}}</strong>
+                <span>{{email}}</span>
+              </div>
+            </div>
+          </for>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
+            <h4 style="margin:0;font-size:.9rem;font-weight:700;">Posts</h4>
+            <button class="h-btn h-btn-sm h-btn-outline h-btn-rounded" data-h-net-fetch="demoPosts">⟳ Refresh</button>
+          </div>
+          <for data="#demoPosts">
+            <div class="post-item">
+              <strong style="font-size:.8rem;">{{title}}</strong>
+            </div>
+          </for>
+        </div>
+
+      </div>
+
+      <div style="margin-top:1rem;">
+        <button class="h-btn h-btn-sm h-btn-ghost" onclick="H.network.debug(true)">🐛 Debug Mode ON</button>
+        <button class="h-btn h-btn-sm h-btn-ghost" onclick="H.network.debug(false)">✕ Debug Mode OFF</button>
+        <button class="h-btn h-btn-sm h-btn-ghost" onclick="console.log('Store:', H.Store)">📋 Log Store</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../h.js"></script>
+</body>
+</html>

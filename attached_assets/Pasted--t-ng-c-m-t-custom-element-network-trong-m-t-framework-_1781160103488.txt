@@ -1,0 +1,325 @@
+Ý tưởng có một custom element <network> trong một framework CSS/JS khá thú vị, vì nó biến việc gọi API và đồng bộ dữ liệu thành một thành phần giao diện thay vì phải viết nhiều JavaScript.
+
+Mục tiêu của <network>
+
+Thay vì:
+
+<script>
+fetch('/api/users')
+  .then(r => r.json())
+  .then(data => render(data));
+</script>
+
+Bạn có thể viết:
+
+<network
+  src="/api/users"
+  method="GET">
+</network>
+
+Framework sẽ tự xử lý request, loading, cache, retry, binding dữ liệu.
+
+
+---
+
+Ví dụ cơ bản
+
+<network
+  id="users"
+  src="/api/users">
+</network>
+
+<ul>
+  <for data="#users.data">
+    <li>{{name}}</li>
+  </for>
+</ul>
+
+Khi request thành công:
+
+[
+  {
+    "name": "John"
+  },
+  {
+    "name": "Alice"
+  }
+]
+
+Framework tự render:
+
+<ul>
+  <li>John</li>
+  <li>Alice</li>
+</ul>
+
+
+---
+
+Trạng thái tích hợp sẵn
+
+Loading
+
+<network
+  src="/api/users"
+  loading-text="Đang tải...">
+</network>
+
+Hoặc:
+
+<network src="/api/users">
+
+  <loading>
+    <spinner></spinner>
+    Đang tải dữ liệu...
+  </loading>
+
+</network>
+
+
+---
+
+Error
+
+<network src="/api/users">
+
+  <error>
+    Không thể kết nối máy chủ.
+  </error>
+
+</network>
+
+
+---
+
+Success
+
+<network src="/api/users">
+
+  <success>
+    Dữ liệu đã tải thành công.
+  </success>
+
+</network>
+
+
+---
+
+Hỗ trợ CRUD
+
+GET
+
+<network
+  src="/api/posts">
+</network>
+
+POST
+
+<network
+  method="POST"
+  src="/api/posts"
+  body='{"title":"Hello"}'>
+</network>
+
+PUT
+
+<network
+  method="PUT"
+  src="/api/posts/1">
+</network>
+
+DELETE
+
+<network
+  method="DELETE"
+  src="/api/posts/1">
+</network>
+
+
+---
+
+Binding với form
+
+<form bind="#createUser">
+
+  <input name="name">
+  <input name="email">
+
+  <button>Tạo</button>
+
+</form>
+
+<network
+  id="createUser"
+  src="/api/users"
+  method="POST">
+</network>
+
+Khi submit form:
+
+{
+  "name": "...",
+  "email": "..."
+}
+
+sẽ tự gửi đến API.
+
+
+---
+
+Polling
+
+Tự động cập nhật dữ liệu.
+
+<network
+  src="/api/status"
+  interval="5000">
+</network>
+
+5 giây gọi lại một lần.
+
+
+---
+
+Realtime
+
+<network
+  type="websocket"
+  src="ws://localhost:3000">
+</network>
+
+Hoặc:
+
+<network
+  type="sse"
+  src="/events">
+</network>
+
+Framework tự mở kết nối WebSocket hoặc Server-Sent Events.
+
+
+---
+
+Cache
+
+<network
+  src="/api/products"
+  cache>
+</network>
+
+Hoặc:
+
+<network
+  src="/api/products"
+  cache="5m">
+</network>
+
+Cache 5 phút.
+
+
+---
+
+Retry
+
+<network
+  src="/api/products"
+  retry="3">
+</network>
+
+Tự thử lại khi lỗi.
+
+
+---
+
+Dependency giữa các request
+
+<network
+  id="user"
+  src="/api/user">
+</network>
+
+<network
+  src="/api/orders?user={{#user.data.id}}">
+</network>
+
+Request thứ hai chờ request thứ nhất hoàn thành.
+
+
+---
+
+Event System
+
+<network
+  src="/api/users"
+  on-success="loadDone"
+  on-error="loadFail">
+</network>
+
+JS:
+
+document.addEventListener(
+  'loadDone',
+  e => {
+    console.log(e.detail);
+  }
+);
+
+
+---
+
+Data Store tích hợp
+
+<network
+  id="users"
+  src="/api/users"
+  store>
+</network>
+
+Sau đó:
+
+Store.users.data
+Store.users.loading
+Store.users.error
+
+Framework tự tạo state.
+
+
+---
+
+Ý tưởng mạnh hơn: Network như Data Layer
+
+Thay vì chỉ là component gọi API, <network> có thể trở thành "Data Provider".
+
+<network
+  id="products"
+  src="/api/products">
+</network>
+
+<data source="#products">
+
+  <for item="product">
+
+    <card>
+      {{product.name}}
+    </card>
+
+  </for>
+
+</data>
+
+Lúc này HTML gần như trở thành một ngôn ngữ khai báo (declarative language) cho dữ liệu.
+
+
+---
+
+Nếu tự thiết kế framework, mình sẽ không dừng ở:
+
+<network src="/api/users">
+
+mà phát triển thành:
+
+<network-query>
+<network-mutation>
+<network-subscription>
+
+tương tự triết lý của React Query, TanStack Query hay Apollo Client nhưng được nhúng trực tiếp vào HTML bằng Custom Elements. Điều đó giúp frontend có thể xây dựng các ứng dụng CRUD, realtime và dashboard gần như không cần viết fetch() thủ công nữa.

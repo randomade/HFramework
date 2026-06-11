@@ -2220,3 +2220,114 @@ wireframe wireframe wireframe {
   wireframe[wire-cols="4"],
   wireframe[wire-cols="5"] { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   HFramework — Network Custom Element
+   <network src="/api/data"> — Data Layer declarative
+   ============================================================ */
+
+/* ── Invisible data providers ───────────────────────────────── */
+network, network-query, network-mutation, network-subscription {
+  display: none;
+}
+
+/* ── <for> transparent wrapper ──────────────────────────────── */
+for {
+  display: contents;
+}
+
+/* ── <data> source wrapper ──────────────────────────────────── */
+data[source] {
+  display: block;
+}
+
+/* ── <spinner> inline element ───────────────────────────────── */
+spinner {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--h-pink-200);
+  border-top-color: var(--h-pink-500);
+  border-radius: 50%;
+  animation: h-spin 0.7s linear infinite;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+spinner[size="sm"] { width: .75em; height: .75em; border-width: 1.5px; }
+spinner[size="lg"] { width: 1.75em; height: 1.75em; border-width: 3px; }
+spinner[color="blue"]   { border-color: #BFDBFE; border-top-color: #3B82F6; }
+spinner[color="green"]  { border-color: #A7F3D0; border-top-color: #10B981; }
+spinner[color="white"]  { border-color: rgba(255,255,255,.3); border-top-color: #fff; }
+
+/* ── Inline loading / error states ─────────────────────────── */
+.h-net-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--h-space-2);
+  color: var(--h-text-muted);
+  font-size: var(--h-font-size-sm);
+  padding: var(--h-space-4);
+}
+.h-net-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--h-space-2);
+  color: var(--h-danger);
+  font-size: var(--h-font-size-sm);
+  padding: var(--h-space-3) var(--h-space-4);
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--h-radius-md);
+}
+.h-net-empty {
+  color: var(--h-text-faint);
+  font-size: var(--h-font-size-sm);
+  padding: var(--h-space-4);
+  text-align: center;
+  font-style: italic;
+}
+[data-theme="dark"] .h-net-error { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.25); }
+
+/* ── Skeleton loader ────────────────────────────────────────── */
+.h-skeleton {
+  background: linear-gradient(90deg, var(--h-gray-100) 25%, var(--h-gray-200) 50%, var(--h-gray-100) 75%);
+  background-size: 200% 100%;
+  animation: h-skeleton-wave 1.5s infinite;
+  border-radius: var(--h-radius-md);
+  display: block;
+}
+@keyframes h-skeleton-wave {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+[data-theme="dark"] .h-skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.06) 75%);
+  background-size: 200% 100%;
+  animation: h-skeleton-wave 1.5s infinite;
+}
+
+/* ── Network debug mode ─────────────────────────────────────── */
+body.h-net-debug network,
+body.h-net-debug network-query,
+body.h-net-debug network-mutation,
+body.h-net-debug network-subscription {
+  display: flex;
+  align-items: center;
+  gap: var(--h-space-2);
+  padding: 5px 10px;
+  margin: 4px 0;
+  border: 1.5px dashed #3B82F6;
+  background: rgba(59, 130, 246, 0.04);
+  border-radius: var(--h-radius-md);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #2563EB;
+}
+body.h-net-debug network-mutation { border-color: #F59E0B; background: rgba(245,158,11,.04); color: #D97706; }
+body.h-net-debug network-subscription { border-color: #8B5CF6; background: rgba(139,92,246,.04); color: #7C3AED; }
+body.h-net-debug .h-net-debug-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 6px; border-radius: 999px;
+  background: #3B82F6; color: #fff;
+  font-size: .6rem; font-weight: 700; letter-spacing: .05em;
+}

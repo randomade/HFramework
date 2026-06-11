@@ -623,7 +623,450 @@
     }
   };
 
-  /* ── Init all ──────────────────────────────────────────── */
+  /* ── Network Custom Element — Data Layer ───────────────── */
+  H.network = {
+
+    Store: {},          /* H.Store alias — live state objects          */
+    _cache: {},         /* {cacheKey: {data, expires}}                  */
+    _states: {},        /* {id: {data, loading, error}}                 */
+    _timers: {},        /* polling intervals                            */
+    _wss: {},           /* WebSocket instances                          */
+    _sses: {},          /* EventSource instances                        */
+
+    /* ── Helpers ──────────────────────────────────────── */
+
+    _parseDuration: function (str) {
+      if (str === '' || str === true || str === 'true') return 300000;
+      var m = String(str).match(/^(\d+(?:\.\d+)?)(ms|s|m|h|d)?$/i);
+      if (!m) return 300000;
+      var n = parseFloat(m[1]);
+      var u = (m[2] || 'ms').toLowerCase();
+      return Math.round(n * ({ms:1,s:1e3,m:6e4,h:36e5,d:864e5}[u] || 1));
+    },
+
+    _resolve: function (obj, path) {
+      if (!path) return obj;
+      return String(path).split('.').reduce(function (a, k) {
+        return a != null ? a[k] : undefined;
+      }, obj);
+    },
+
+    /* Replace {{#id.path}} in src strings with live state values */
+    _interpolateSrc: function (src) {
+      return src.replace(/\{\{#([^.}\s]+)\.?([^}\s]*)\}\}/g, function (_, id, path) {
+        var s = H.network._states[id];
+        if (!s || s.data == null) return '';
+        return path ? (H.network._resolve(s.data, path) || '') : s.data;
+      });
+    },
+
+    /* Replace {{field}} in for-templates with item values */
+    _interpolateTmpl: function (tmpl, item, itemKey) {
+      return tmpl.replace(/\{\{([^}]+)\}\}/g, function (_, key) {
+        key = key.trim();
+        if (itemKey) {
+          if (key === itemKey) return typeof item === 'object' ? JSON.stringify(item) : item;
+          if (key.startsWith(itemKey + '.')) {
+            var v = H.network._resolve(item, key.slice(itemKey.length + 1));
+            return v != null ? v : '';
+          }
+        }
+        var v = H.network._resolve(item, key);
+        return v != null ? v : '';
+      });
+    },
+
+    _getId: function (el) {
+      return el.id || el.getAttribute('network') || '';
+    },
+
+    /* ── State management ─────────────────────────────── */
+
+    _setState: function (id, patch) {
+      if (!id) return;
+      if (!H.network._states[id]) H.network._states[id] = {data:null,loading:false,error:null};
+      var s = H.network._states[id];
+      if ('data'    in patch) s.data    = patch.data;
+      if ('loading' in patch) s.loading = patch.loading;
+      if ('error'   in patch) s.error   = patch.error;
+      H.network.Store[id] = s;
+      H.network._updateFor(id);
+    },
+
+    /* ── Template rendering ───────────────────────────── */
+
+    _getTemplate: function (el) {
+      var t = el.getAttribute('data-h-tmpl');
+      if (!t && t !== '') {
+        t = el.innerHTML;
+        el.setAttribute('data-h-tmpl', t);
+      }
+      return t;
+    },
+
+    /* Re-render all <for> and <data> elements bound to networkId */
+    _updateFor: function (networkId) {
+      var state = H.network._states[networkId];
+      document.querySelectorAll('for[data]').forEach(function (el) {
+        var raw = el.getAttribute('data').replace(/^#/, '');
+        if (raw.split('.')[0] === networkId) H.network._renderFor(el, networkId, state);
+      });
+      document.querySelectorAll('data[source]').forEach(function (el) {
+        var srcId = el.getAttribute('source').replace(/^#/, '');
+        if (srcId === networkId) H.network._renderDataEl(el, networkId, state);
+      });
+    },
+
+    _getNetworkEl: function (id) {
+      return document.getElementById(id) ||
+             document.querySelector('network[network="'+id+'"],network-query[network="'+id+'"],network-mutation[network="'+id+'"]');
+    },
+
+    _renderFor: function (forEl, networkId, state) {
+      var netEl = H.network._getNetworkEl(networkId);
+      var tmpl  = H.network._getTemplate(forEl);
+
+      /* Loading */
+      if (state && state.loading) {
+        var loadTmpl = netEl && netEl.querySelector('loading');
+        forEl.innerHTML = loadTmpl
+          ? loadTmpl.innerHTML
+          : '<span class="h-net-loading"><spinner size="sm"></spinner>&nbsp;Loading…</span>';
+        return;
+      }
+
+      /* Error */
+      if (state && state.error) {
+        var errTmpl = netEl && netEl.querySelector('error');
+        forEl.innerHTML = errTmpl
+          ? errTmpl.innerHTML.replace('{{error}}', state.error)
+          : '<span class="h-net-error">⚠ ' + state.error + '</span>';
+        return;
+      }
+
+      if (!state || state.data == null) return;
+
+      /* Resolve path: data="#id.data.items" */
+      var attr  = forEl.getAttribute('data').replace(/^#/, '');
+      var parts = attr.split('.');
+      var path  = parts.slice(1).join('.');
+      var items = path ? H.network._resolve(state.data, path) : state.data;
+
+      if (items == null) { forEl.innerHTML = ''; return; }
+
+      /* Scalar value */
+      if (!Array.isArray(items)) {
+        if (typeof items === 'object') items = [items];
+        else { forEl.innerHTML = H.network._interpolateTmpl(tmpl, items, null); return; }
+      }
+
+      /* Empty array */
+      if (items.length === 0) {
+        var emptyTmpl = netEl && netEl.querySelector('empty');
+        forEl.innerHTML = emptyTmpl
+          ? emptyTmpl.innerHTML
+          : '<span class="h-net-empty">No data</span>';
+        return;
+      }
+
+      var itemKey = forEl.getAttribute('item') || null;
+      forEl.innerHTML = items.map(function (item) {
+        return H.network._interpolateTmpl(tmpl, item, itemKey);
+      }).join('');
+    },
+
+    _renderDataEl: function (container, networkId, state) {
+      var netEl = H.network._getNetworkEl(networkId);
+      if (state && state.loading) {
+        var loadTmpl = netEl && netEl.querySelector('loading');
+        if (loadTmpl) { container.innerHTML = loadTmpl.innerHTML; return; }
+      }
+      if (state && state.error) {
+        var errTmpl = netEl && netEl.querySelector('error');
+        if (errTmpl) { container.innerHTML = errTmpl.innerHTML.replace('{{error}}', state.error); return; }
+      }
+      /* Let inner <for> elements re-render themselves */
+      container.querySelectorAll('for[data]').forEach(function (forEl) {
+        H.network._renderFor(forEl, networkId, state);
+      });
+    },
+
+    /* ── Fetch / HTTP ─────────────────────────────────── */
+
+    _doFetch: function (el) {
+      var id       = H.network._getId(el);
+      var src      = H.network._interpolateSrc(el.getAttribute('src') || '');
+      var method   = (el.getAttribute('method') || 'GET').toUpperCase();
+      var bodyAttr = el.getAttribute('body');
+      var hdrsAttr = el.getAttribute('headers');
+      var maxRetry = parseInt(el.getAttribute('retry') || '0');
+      var cacheAttr = el.getAttribute('cache');
+      var cacheKey  = method + ':' + src;
+
+      /* Cache hit */
+      if (cacheAttr !== null && method === 'GET') {
+        var cached = H.network._cache[cacheKey];
+        if (cached && Date.now() < cached.expires) {
+          if (id) H.network._setState(id, {data: cached.data, loading: false, error: null});
+          return Promise.resolve(cached.data);
+        }
+      }
+
+      if (id) H.network._setState(id, {loading: true, error: null});
+
+      var attempt = 0;
+      function _try() {
+        var opts = {method: method};
+        if (bodyAttr) {
+          opts.body = bodyAttr;
+          opts.headers = {'Content-Type': 'application/json'};
+        }
+        if (hdrsAttr) {
+          try { opts.headers = Object.assign(opts.headers || {}, JSON.parse(hdrsAttr)); } catch(e) {}
+        }
+
+        return fetch(src, opts)
+          .then(function (res) {
+            var ct = res.headers.get('content-type') || '';
+            var parse = ct.includes('json') ? res.json() : res.text();
+            return parse.then(function (data) {
+              if (!res.ok) throw new Error((data && (data.message || data.error)) || res.statusText);
+              return data;
+            });
+          })
+          .then(function (data) {
+            /* Write cache */
+            if (cacheAttr !== null && method === 'GET') {
+              H.network._cache[cacheKey] = {
+                data: data,
+                expires: Date.now() + H.network._parseDuration(cacheAttr)
+              };
+            }
+            if (id) H.network._setState(id, {data: data, loading: false, error: null});
+
+            /* on-success event */
+            var onOk = el.getAttribute('on-success');
+            if (onOk) document.dispatchEvent(new CustomEvent(onOk, {detail: {data: data, id: id}}));
+
+            /* Flash <success> child */
+            var succEl = el.querySelector('success');
+            if (succEl) {
+              succEl.style.display = 'block';
+              setTimeout(function () { succEl.style.display = 'none'; }, 3000);
+            }
+            return data;
+          })
+          .catch(function (err) {
+            attempt++;
+            if (attempt <= maxRetry) {
+              return new Promise(function (resolve) {
+                setTimeout(function () { resolve(_try()); }, 1000 * attempt);
+              });
+            }
+            var msg = err.message || String(err);
+            if (id) H.network._setState(id, {loading: false, error: msg});
+            var onErr = el.getAttribute('on-error');
+            if (onErr) document.dispatchEvent(new CustomEvent(onErr, {detail: {error: err, id: id}}));
+            return Promise.reject(err);
+          });
+      }
+      return _try();
+    },
+
+    /* ── WebSocket ────────────────────────────────────── */
+
+    _connectWS: function (el) {
+      var id = H.network._getId(el);
+      try {
+        var ws = new WebSocket(el.getAttribute('src'));
+        ws.onopen    = function () { if (id) H.network._setState(id, {loading: false, error: null}); };
+        ws.onmessage = function (e) {
+          var data; try { data = JSON.parse(e.data); } catch(_) { data = e.data; }
+          if (id) H.network._setState(id, {data: data, loading: false, error: null});
+          var onOk = el.getAttribute('on-success');
+          if (onOk) document.dispatchEvent(new CustomEvent(onOk, {detail: {data: data, id: id}}));
+        };
+        ws.onerror   = function () { if (id) H.network._setState(id, {loading: false, error: 'WebSocket error'}); };
+        ws.onclose   = function () {
+          if (!el._netDestroyed) setTimeout(function () { H.network._connectWS(el); }, 3000);
+        };
+        if (id) H.network._wss[id] = ws;
+      } catch(e) {
+        if (id) H.network._setState(id, {loading: false, error: e.message});
+      }
+    },
+
+    /* ── SSE ──────────────────────────────────────────── */
+
+    _connectSSE: function (el) {
+      var id  = H.network._getId(el);
+      var src = H.network._interpolateSrc(el.getAttribute('src') || '');
+      try {
+        var sse = new EventSource(src);
+        sse.onmessage = function (e) {
+          var data; try { data = JSON.parse(e.data); } catch(_) { data = e.data; }
+          if (id) H.network._setState(id, {data: data, loading: false, error: null});
+          var onOk = el.getAttribute('on-success');
+          if (onOk) document.dispatchEvent(new CustomEvent(onOk, {detail: {data: data, id: id}}));
+        };
+        sse.onerror = function () { if (id) H.network._setState(id, {loading: false, error: 'SSE error'}); };
+        if (id) H.network._sses[id] = sse;
+      } catch(e) {
+        if (id) H.network._setState(id, {loading: false, error: e.message});
+      }
+    },
+
+    /* ── Process a single <network> element ───────────── */
+
+    _process: function (el) {
+      if (el.getAttribute('data-h-net-init')) return;
+      el.setAttribute('data-h-net-init', '1');
+
+      var id       = H.network._getId(el);
+      var tag      = el.tagName.toLowerCase();
+      var type     = el.getAttribute('type') || 'http';
+      var method   = (el.getAttribute('method') || 'GET').toUpperCase();
+      var src      = el.getAttribute('src') || '';
+      var auto     = el.getAttribute('auto') !== 'false';
+      var interval = parseInt(el.getAttribute('interval') || '0');
+
+      /* Semantic tag overrides */
+      if (tag === 'network-mutation')     { if (method === 'GET') method = 'POST'; auto = false; }
+      if (tag === 'network-subscription') { if (type === 'http') type = 'sse'; }
+
+      /* Init state */
+      if (id) H.network._setState(id, {data: null, loading: false, error: null});
+
+      /* Debug badge */
+      if (document.body.classList.contains('h-net-debug') && id) {
+        var badge = document.createElement('span');
+        badge.className = 'h-net-debug-tag';
+        badge.textContent = tag.replace('network','net') + (id ? ':'+id : '');
+        el.insertBefore(badge, el.firstChild);
+        var srcSpan = document.createElement('span');
+        srcSpan.textContent = (method !== 'GET' ? method + ' ' : '') + (src || '…');
+        el.appendChild(srcSpan);
+      }
+
+      /* Realtime */
+      if (type === 'websocket') {
+        if (id) H.network._setState(id, {loading: true});
+        H.network._connectWS(el);
+        return;
+      }
+      if (type === 'sse') {
+        if (id) H.network._setState(id, {loading: true});
+        H.network._connectSSE(el);
+        return;
+      }
+
+      /* Dependency check: src contains {{#otherId...}} */
+      var depMatch = src.match(/\{\{#([^.}\s]+)/);
+      if (auto && depMatch) {
+        var depId = depMatch[1];
+        var depTimer = setInterval(function () {
+          var ds = H.network._states[depId];
+          if (ds && !ds.loading && ds.data !== null) {
+            clearInterval(depTimer);
+            H.network._doFetch(el);
+          }
+        }, 100);
+        return;
+      }
+
+      /* Auto-fetch GET/HEAD */
+      if (auto && (method === 'GET' || method === 'HEAD')) {
+        H.network._doFetch(el);
+        if (interval > 0) {
+          H.network._timers[id] = setInterval(function () {
+            H.network._doFetch(el);
+          }, interval);
+        }
+      }
+    },
+
+    /* ── Public API ───────────────────────────────────── */
+
+    /* Manually trigger fetch for a network element */
+    fetch: function (idOrEl) {
+      var el = typeof idOrEl === 'string'
+        ? (document.getElementById(idOrEl) || document.querySelector(
+            'network[network="'+idOrEl+'"],network-query[id="'+idOrEl+'"]'))
+        : idOrEl;
+      if (!el) return Promise.reject(new Error('Network "'+idOrEl+'" not found'));
+      return H.network._doFetch(el);
+    },
+
+    /* Submit data to a network-mutation */
+    submit: function (id, body) {
+      var el = document.getElementById(id) || document.querySelector(
+        'network[id="'+id+'"],network-mutation[id="'+id+'"]');
+      if (!el) return Promise.reject(new Error('Network "'+id+'" not found'));
+      if (body) el.setAttribute('body', typeof body === 'string' ? body : JSON.stringify(body));
+      return H.network._doFetch(el);
+    },
+
+    /* Get current state */
+    state: function (id) {
+      return H.network._states[id] || null;
+    },
+
+    /* Cancel polling / close connections */
+    cancel: function (id) {
+      if (H.network._timers[id]) { clearInterval(H.network._timers[id]); delete H.network._timers[id]; }
+      if (H.network._wss[id])   { H.network._wss[id]._netDestroyed = true; H.network._wss[id].close(); }
+      if (H.network._sses[id])  { H.network._sses[id].close(); delete H.network._sses[id]; }
+    },
+
+    /* Re-render <for> for a specific network */
+    refresh: function (id) {
+      H.network._updateFor(id);
+    },
+
+    /* Toggle debug mode */
+    debug: function (on) {
+      document.body.classList.toggle('h-net-debug', on !== false);
+    },
+
+    render: function (root) {
+      (root || document).querySelectorAll(
+        'network, network-query, network-mutation, network-subscription'
+      ).forEach(H.network._process);
+    },
+
+    init: function () {
+      H.network.render();
+
+      /* Form binding: <form bind="#networkId"> */
+      document.querySelectorAll('form[bind]').forEach(function (form) {
+        if (form.getAttribute('data-h-net-bound')) return;
+        form.setAttribute('data-h-net-bound', '1');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var netId = (form.getAttribute('bind') || '').replace(/^#/, '');
+          var el    = document.getElementById(netId) ||
+                      document.querySelector('network[network="'+netId+'"],network-mutation[network="'+netId+'"]');
+          if (!el) return;
+          var data  = {};
+          new FormData(form).forEach(function (val, key) { data[key] = val; });
+          el.setAttribute('body', JSON.stringify(data));
+          H.network._doFetch(el);
+        });
+      });
+
+      /* data-h-net-fetch buttons */
+      document.querySelectorAll('[data-h-net-fetch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          H.network.fetch(btn.getAttribute('data-h-net-fetch'));
+        });
+      });
+    }
+  };
+
+  /* H.Store is a live alias to H.network.Store */
+  H.Store = H.network.Store;
+
+  /* ── Init all ──────────────────────────────────────── */
   H.init = function () {
     H.theme.init();
     H.navbar.init();
@@ -640,6 +1083,7 @@
     H.ripple.init();
     H.docsSidebar.init();
     H.wireframe.init();
+    H.network.init();
   };
 
   /* Auto-init on DOM ready */
